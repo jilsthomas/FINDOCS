@@ -1,0 +1,1015 @@
+﻿@using System
+@model HRM.ViewModels.FormSubmissionViewModel
+@{
+    ViewData["Title"] = "Submit Form";
+    Layout = "_Layout";
+}
+
+<div class="dashboard-container">
+    <!-- Page-Level Loader -->
+    <div class="loader-wrapper" style="display: none;">
+        <div class="loader-container">
+            <div class="loader-animation">
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+            </div>
+            <div class="loader-text">Processing...</div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" style="display: none;">
+        <div class="toast-message">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="toast-text"></span>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="page-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="page-info">
+                    <h1 class="page-title">Submit Form</h1>
+                    <p class="page-subtitle">Submit a new form for @(ViewBag.CurrentBranchUser?.BranchName ?? "Branch") as of @DateTime.Now.ToString("MMM dd, yyyy")</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a asp-action="Dashboard" asp-controller="Branch">Dashboard</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Submit Form</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a asp-action="Dashboard" asp-controller="Branch" class="action-btn" data-bs-toggle="tooltip" title="Back to Dashboard">
+                    <i class="fas fa-arrow-left"></i>
+                    Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-file-alt"></i>
+                Submit New Form
+            </h2>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="SubmitForm" method="post" enctype="multipart/form-data" id="submitForm" class="form-container">
+                @Html.AntiForgeryToken()
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="EmployeeCode" class="form-label">Employee Code *</label>
+                            <div class="input-group">
+                                <span class="input-icon"><i class="fas fa-user"></i></span>
+                                <input asp-for="EmployeeCode" class="form-input" required />
+                            </div>
+                            <span asp-validation-for="EmployeeCode" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="EmployeeName" class="form-label">Employee Name *</label>
+                            <div class="input-group">
+                                <span class="input-icon"><i class="fas fa-user"></i></span>
+                                <input asp-for="EmployeeName" class="form-input" required />
+                            </div>
+                            <span asp-validation-for="EmployeeName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="HREmployeeCode" class="form-label">HR Employee *</label>
+                            <div class="input-group">
+                                <span class="input-icon"><i class="fas fa-user-tie"></i></span>
+                                <select asp-for="HREmployeeCode" class="form-input" required>
+                                    <option value="">Select HR Employee</option>
+                                    @foreach (var hr in ViewBag.HRUsers)
+                                    {
+                                        <option value="@hr.EmployeeCode">@hr.EmployeeName (@hr.EmployeeCode)</option>
+                                    }
+                                </select>
+                            </div>
+                            <span asp-validation-for="HREmployeeCode" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Comment" class="form-label">Comments</label>
+                            <div class="input-group">
+                                <span class="input-icon"><i class="fas fa-comment"></i></span>
+                                <textarea asp-for="Comment" class="form-input" rows="4"></textarea>
+                            </div>
+                            <span asp-validation-for="Comment" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label class="form-label">Attachments (Max 5 files, 10MB total)</label>
+                            <div class="file-upload-container">
+                                <div class="file-upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div>Drag & drop files here or click to browse</div>
+                                <small class="text-muted">Supported formats: PDF, DOCX, JPG, PNG, DOC, TXT, XLSX, XLS</small>
+                                <input type="file" id="fileInput" name="files" multiple class="file-input"
+                                       accept=".pdf,.docx,.jpg,.jpeg,.png,.doc,.txt,.xlsx,.xls" />
+                            </div>
+                            <div class="file-preview-container" id="filePreview"></div>
+                            <span id="fileError" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Hidden fields -->
+                    <input asp-for="BranchName" type="hidden" />
+                    <input asp-for="BranchDistrict" type="hidden" />
+                    <input asp-for="BranchLocation" type="hidden" />
+                    <div class="col-12">
+                        <div class="action-buttons">
+                            <a asp-action="Dashboard" asp-controller="Branch" class="action-btn" data-bs-toggle="tooltip" title="Cancel and return to Dashboard">
+                                <i class="fas fa-times"></i>
+                                Cancel
+                            </a>
+                            <button type="submit" class="action-btn primary-btn" id="submitButton" data-bs-toggle="tooltip" title="Submit Form">
+                                <i class="fas fa-paper-plane"></i>
+                                Submit Form
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 8px 12px -2px rgb(0 0 0 / 0.1), 0 3px 5px -3px rgb(0 0 0 / 0.1); /* Reduced shadow */
+            --radius: 6px; /* Reduced from 8px (80%) */
+            --radius-lg: 10px; /* Reduced from 12px (80%) */
+            --info-color: #06b6d4;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 11px; /* Reduced from 14px (80%) */
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .dashboard-container {
+            max-width: 1120px; /* Reduced from 1400px (80%) */
+            margin: 0 auto;
+            padding: 19px; /* Reduced from 24px (80%) */
+        }
+
+        /* Loader Styles */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px); /* Reduced from 5px (80%) */
+        }
+
+        .loader-container {
+            text-align: center;
+        }
+
+        .loader-animation {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px; /* Reduced from 20px (80%) */
+        }
+
+        .loader-circle {
+            width: 12px; /* Reduced from 15px (80%) */
+            height: 12px; /* Reduced from 15px (80%) */
+            margin: 0 4px; /* Reduced from 5px (80%) */
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+        .loader-circle:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loader-circle:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .loader-text {
+            font-size: 0.88rem; /* Reduced from 1.1rem (80%) */
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 0.4px; /* Reduced from 0.5px (80%) */
+        }
+
+        @@keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); } /* Reduced from -15px (80%) */
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 16px; /* Reduced from 20px (80%) */
+            right: 16px; /* Reduced from 20px (80%) */
+            z-index: 10000;
+        }
+
+        .toast-message {
+            background: var(--danger-color);
+            color: white;
+            padding: 10px 16px; /* Reduced from 12px 20px (80%) */
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Restored to original 10px */
+            font-size: 11px; /* Reduced from 14px (80%) */
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+            max-width: 320px; /* Reduced from 400px (80%) */
+        }
+
+        .toast-message.success {
+            background: var(--success-color);
+        }
+
+        .toast-message i {
+            font-size: 13px; /* Reduced from 16px (80%) */
+        }
+
+        @@keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Header Section */
+        .page-header {
+            margin-bottom: 26px; /* Reduced from 32px (80%) */
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px; /* Restored to original 24px */
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px; /* Restored to original 16px */
+        }
+
+        .page-icon {
+            width: 38px; /* Reduced from 48px (80%) */
+            height: 38px; /* Reduced from 48px (80%) */
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px; /* Reduced from 20px (80%) */
+            box-shadow: var(--shadow);
+        }
+
+        .page-title {
+            font-size: 22px; /* Reduced from 28px (80%) */
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+            letter-spacing: -0.025em; /* Restored to original */
+        }
+
+        .page-subtitle {
+            font-size: 13px; /* Reduced from 16px (80%) */
+            color: var(--text-secondary);
+            margin: 4px 0 0 0; /* Restored to original 4px */
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin: 8px 0 0 0; /* Restored to original 8px */
+        }
+
+        .breadcrumb-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px; /* Restored to original 16px */
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px; /* Restored to original 6px */
+            padding: 6px 13px; /* Reduced from 8px 16px (80%) */
+            border-radius: var(--radius);
+            font-size: 10px; /* Reduced from 13px (80%) */
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-secondary);
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .primary-btn {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .primary-btn:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 19px 26px; /* Reduced from 24px 32px (80%) */
+            border-bottom: 1px solid var(--border-color);
+            background: #f8fafc;
+        }
+
+        .card-title {
+            font-size: 16px; /* Reduced from 20px (80%) */
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Restored to original 12px */
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 1120px; /* Reduced from 1400px (80%) */
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem; /* Reduced from 1.5rem (80%) */
+        }
+
+        .form-label {
+            font-size: 0.7rem; /* Reduced from 0.875rem (80%) */
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em; /* Restored to original */
+            margin-bottom: 0.5rem; /* Restored to original */
+        }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 10px; /* Reduced from 12px (80%) */
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.8rem; /* Reduced from 1rem (80%) */
+            z-index: 10;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.6rem 0.8rem 0.6rem 2rem; /* Reduced from 0.75rem 1rem 0.75rem 2.5rem (80%) */
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 0.76rem; /* Reduced from 0.95rem (80%) */
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1); /* Reduced from 3px (80%) */
+        }
+
+        .form-input:invalid:not(:placeholder-shown),
+        .form-input.is-invalid {
+            border-color: var(--danger-color);
+        }
+
+        .form-input.is-valid {
+            border-color: var(--success-color);
+        }
+
+        .text-danger {
+            font-size: 0.68rem; /* Reduced from 0.85rem (80%) */
+            margin-top: 0.25rem; /* Restored to original */
+            color: var(--danger-color);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem; /* Restored to original 1rem */
+            justify-content: flex-end;
+            margin-top: 2rem; /* Restored to original 2rem */
+        }
+
+        /* File Upload Styles */
+        .file-upload-container {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.2rem; /* Reduced from 1.5rem (80%) */
+            text-align: center;
+            position: relative;
+            transition: all 0.2s ease;
+            background: var(--surface-color);
+        }
+
+        .file-upload-container:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.03);
+        }
+
+        .file-upload-icon {
+            font-size: 1.6rem; /* Reduced from 2rem (80%) */
+            color: var(--primary-color);
+            margin-bottom: 0.5rem; /* Restored to original */
+        }
+
+        .file-input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-preview-container {
+            margin-top: 1rem; /* Restored to original 1rem */
+        }
+
+        .file-preview-item {
+            display: flex;
+            align-items: center;
+            padding: 0.6rem; /* Reduced from 0.75rem (80%) */
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            margin-bottom: 0.5rem; /* Restored to original */
+        }
+
+        .file-preview-icon {
+            margin-right: 0.75rem; /* Restored to original */
+            color: var(--text-muted);
+            font-size: 0.8rem; /* Reduced from 1rem (80%) */
+        }
+
+        .file-preview-name {
+            flex-grow: 1;
+            font-size: 0.7rem; /* Reduced from 0.875rem (80%) */
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-preview-size {
+            font-size: 0.6rem; /* Reduced from 0.75rem (80%) */
+            color: var(--text-muted);
+            margin-right: 0.75rem; /* Restored to original */
+        }
+
+        .file-preview-remove {
+            color: var(--danger-color);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 0.8rem; /* Reduced from 1rem (80%) */
+        }
+
+        .file-preview-remove:hover {
+            color: var(--danger-color);
+            opacity: 0.8;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 1024px) {
+            .dashboard-container {
+                padding: 16px; /* Restored to original */
+            }
+
+            .card-header {
+                padding: 20px 24px; /* Restored to original */
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px; /* Restored to original */
+            }
+
+            .card-header {
+                padding: 16px 20px; /* Restored to original */
+            }
+
+            .card-body {
+                padding: 1rem !important; /* Restored to original */
+            }
+
+            .row {
+                flex-direction: column;
+            }
+
+            .col-md-6 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+
+            .page-title {
+                font-size: 19px; /* Reduced from 24px (80%) */
+            }
+
+            .page-subtitle {
+                font-size: 11px; /* Reduced from 14px (80%) */
+            }
+
+            .action-btn {
+                font-size: 10px; /* Reduced from 12px (80%) */
+                padding: 6px 12px; /* Restored to original */
+            }
+
+            .header-actions {
+                gap: 8px; /* Restored to original */
+                width: 100%;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .dashboard-container {
+                padding: 10px; /* Kept from previous adjustment for better mobile fit */
+            }
+
+            .page-title {
+                font-size: 17px; /* Kept from previous adjustment */
+            }
+
+            .page-subtitle {
+                font-size: 10px; /* Kept from previous adjustment */
+            }
+
+            .action-btn {
+                font-size: 9px; /* Kept from previous adjustment */
+                padding: 6px 12px; /* Restored to original */
+            }
+
+            .header-actions {
+                flex-direction: column;
+                gap: 8px; /* Restored to original */
+                width: 100%;
+            }
+
+            .toast-message {
+                max-width: 90%; /* Restored to original */
+                font-size: 10px; /* Kept from previous adjustment */
+                padding: 10px 16px; /* Reduced from 12px 20px (80%) */
+            }
+
+            .form-group {
+                margin-bottom: 1rem; /* Restored to original */
+            }
+
+            .form-label {
+                font-size: 0.64rem; /* Kept from previous adjustment */
+            }
+
+            .form-input {
+                font-size: 0.7rem; /* Kept from previous adjustment */
+                padding: 0.6rem 0.8rem 0.6rem 2rem; /* Restored to match scaled size */
+            }
+
+            .input-icon {
+                font-size: 0.72rem; /* Kept from previous adjustment */
+                left: 10px; /* Restored to match scaled size */
+            }
+
+            .file-upload-container {
+                padding: 1.2rem; /* Restored to match scaled size */
+            }
+
+            .file-upload-icon {
+                font-size: 1.6rem; /* Restored to match scaled size */
+            }
+
+            .file-preview-item {
+                padding: 0.75rem; /* Restored to original */
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 1rem; /* Restored to original */
+                align-items: stretch;
+            }
+
+            .action-btn, .primary-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .dashboard-container {
+                padding: 8px; /* Kept from previous adjustment */
+            }
+
+            .page-title {
+                font-size: 15px; /* Kept from previous adjustment */
+            }
+
+            .page-subtitle {
+                font-size: 9px; /* Kept from previous adjustment */
+            }
+
+            .toast-message {
+                max-width: 90%; /* Restored to original */
+                font-size: 9px; /* Kept from previous adjustment */
+            }
+
+            .form-input, .form-label, .action-btn {
+                font-size: 9px; /* Kept from previous adjustment */
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/additional-methods.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Initialize Bootstrap tooltips
+            $('[data-bs-toggle="tooltip"]').tooltip();
+
+            // Show page-level loader when navigating
+            $('a').on('click', function () {
+                if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#')) {
+                    $('.loader-wrapper').css('display', 'flex');
+                }
+            });
+
+            // Hide page-level loader when page loads
+            $(window).on('load', function () {
+                setTimeout(function () {
+                    $('.loader-wrapper').css('display', 'none');
+                }, 500);
+            });
+
+            // File upload handling
+            const fileInput = document.getElementById('fileInput');
+            const filePreview = document.getElementById('filePreview');
+            const fileError = document.getElementById('fileError');
+            const maxFiles = 5;
+            const maxTotalSize = 10 * 1024 * 1024; // 10MB in bytes
+            let files = [];
+
+            fileInput.addEventListener('change', function (e) {
+                handleFiles(e.target.files);
+                fileInput.value = ''; // Reset input to allow selecting same file again
+            });
+
+            // Handle drag and drop
+            const uploadContainer = document.querySelector('.file-upload-container');
+
+            uploadContainer.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--primary-color)';
+                this.style.backgroundColor = 'rgba(37, 99, 235, 0.03)';
+            });
+
+            uploadContainer.addEventListener('dragleave', function () {
+                uploadContainer.style.borderColor = 'var(--border-color)';
+                uploadContainer.style.backgroundColor = 'var(--surface-color)';
+            });
+
+            uploadContainer.addEventListener('drop', function (e) {
+                e.preventDefault();
+                uploadContainer.style.borderColor = 'var(--border-color)';
+                uploadContainer.style.backgroundColor = 'var(--surface-color)';
+
+                if (e.dataTransfer.files.length) {
+                    handleFiles(e.dataTransfer.files);
+                }
+            });
+
+            function handleFiles(newFiles) {
+                fileError.textContent = '';
+
+                // Check if adding these files would exceed max files
+                if (files.length + newFiles.length > maxFiles) {
+                    showToast(`You can upload a maximum of ${maxFiles} files.`, 'danger');
+                    return;
+                }
+
+                // Check total size
+                let totalSize = files.reduce((sum, file) => sum + file.size, 0);
+                const newFilesSize = Array.from(newFiles).reduce((sum, file) => sum + file.size, 0);
+
+                if (totalSize + newFilesSize > maxTotalSize) {
+                    showToast('Total file size exceeds 10MB limit.', 'danger');
+                    return;
+                }
+
+                // Check file types
+                const validTypes = ['pdf', 'docx', 'jpg', 'jpeg', 'png', 'doc', 'txt', 'xlsx', 'xls'];
+                for (let i = 0; i < newFiles.length; i++) {
+                    const ext = newFiles[i].name.split('.').pop().toLowerCase();
+                    if (!validTypes.includes(ext)) {
+                        showToast('Invalid file type. Please upload only PDF, DOCX, JPG, PNG, DOC, TXT, XLSX, or XLS files.', 'danger');
+                        return;
+                    }
+                }
+
+                // Add new files to our collection
+                for (let i = 0; i < newFiles.length; i++) {
+                    if (files.length >= maxFiles) break;
+                    files.push(newFiles[i]);
+                }
+
+                updateFilePreview();
+            }
+
+            function updateFilePreview() {
+                filePreview.innerHTML = '';
+
+                if (files.length === 0) {
+                    return;
+                }
+
+                files.forEach((file, index) => {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-preview-item';
+
+                    const icon = document.createElement('i');
+                    icon.className = 'file-preview-icon ' + getFileIconClass(file.name);
+
+                    const name = document.createElement('span');
+                    name.className = 'file-preview-name';
+                    name.textContent = file.name;
+
+                    const size = document.createElement('span');
+                    size.className = 'file-preview-size';
+                    size.textContent = formatFileSize(file.size);
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'file-preview-remove';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.onclick = function () {
+                        files.splice(index, 1);
+                        updateFilePreview();
+                    };
+
+                    fileItem.appendChild(icon);
+                    fileItem.appendChild(name);
+                    fileItem.appendChild(size);
+                    fileItem.appendChild(removeBtn);
+
+                    filePreview.appendChild(fileItem);
+                });
+            }
+
+            function getFileIconClass(filename) {
+                const ext = filename.split('.').pop().toLowerCase();
+
+                switch (ext) {
+                    case 'pdf': return 'fas fa-file-pdf';
+                    case 'doc':
+                    case 'docx': return 'fas fa-file-word';
+                    case 'jpg':
+                    case 'jpeg':
+                    case 'png': return 'fas fa-file-image';
+                    case 'txt': return 'fas fa-file-alt';
+                    default: return 'fas fa-file';
+                }
+            }
+
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            function showToast(message, type = 'danger') {
+                $('.toast-text').text(message);
+                $('.toast-container').css('display', 'block').removeClass('success').addClass(type);
+                setTimeout(function () {
+                    $('.toast-container').css('display', 'none');
+                }, 6000);
+            }
+
+            // Form submission handler
+            $('#submitForm').submit(function (e) {
+                e.preventDefault();
+
+                // Validate form
+                if (!$(this).valid()) {
+                    showToast('Please fill in all required fields correctly.', 'danger');
+                    return false;
+                }
+
+                // Validate at least one file is uploaded
+                if (files.length === 0) {
+                    showToast('Please upload at least one file.', 'danger');
+                    $('#fileError').text('Please upload at least one file.');
+                    return false;
+                }
+
+                // Show loading overlay
+                $('.loader-wrapper').css('display', 'flex');
+
+                // Create FormData object
+                const formData = new FormData(this);
+
+                // Remove the original file input data
+                formData.delete('files');
+
+                // Append each file to the FormData
+                files.forEach(file => {
+                    formData.append('files', file);
+                });
+
+                // Submit via AJAX
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function (response) {
+                        $('.loader-wrapper').css('display', 'none');
+
+                        if (response.redirectUrl) {
+                            // Successful submission
+                            showToast('Form submitted successfully!', 'success');
+                            $('#submitForm')[0].reset();
+                            files = [];
+                            updateFilePreview();
+
+                            // Redirect after 2 seconds
+                            setTimeout(function () {
+                                window.location.href = response.redirectUrl || '@Url.Action("Dashboard", "Branch")';
+                            }, 2000);
+                        } else {
+                            // Handle server-side validation errors
+                            let errorMessage = 'Form submission failed. Please try again.';
+                            if (response.errors) {
+                                errorMessage = Object.values(response.errors).join(' ');
+                            } else if (response.message) {
+                                errorMessage = response.message;
+                            }
+                            showToast(errorMessage, 'danger');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        $('.loader-wrapper').css('display', 'none');
+                        let errorMessage = 'An error occurred while submitting the form. Please try again.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        showToast(errorMessage, 'danger');
+                        console.error('Form submission error:', error);
+                    }
+                });
+            });
+
+            // Form validation
+            $('#submitForm').validate({
+                rules: {
+                    EmployeeCode: { required: true },
+                    EmployeeName: { required: true },
+                    HREmployeeCode: { required: true }
+                },
+                messages: {
+                    EmployeeCode: "Please enter a valid employee code.",
+                    EmployeeName: "Please enter the employee name.",
+                    HREmployeeCode: "Please select an HR employee."
+                },
+                errorElement: 'span',
+                errorClass: 'text-danger',
+                errorPlacement: function (error, element) {
+                    error.insertAfter(element.closest('.input-group'));
+                },
+                highlight: function (element) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element) {
+                    $(element).removeClass('is-invalid').addClass('is-valid');
+                }
+            });
+
+            // Employee code suggestions
+            $('#EmployeeCode').on('input', function () {
+                var query = $(this).val();
+                if (query.length > 2) {
+                    $.ajax({
+                        url: '/Admin/GetSuggestions',
+                        type: 'GET',
+                        data: { query: query, userType: 'Employee' },
+                        success: function (data) {
+                            console.log('Suggestions:', data);
+                            // Add suggestion logic if needed
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching suggestions:', error);
+                        }
+                    });
+                }
+            });
+
+            // Show server-side validation errors as toast
+            @if (!ViewData.ModelState.IsValid)
+            {
+                foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <text>showToast("@error.ErrorMessage", "danger");</text>
+                }
+            }
+        });
+    </script>
+}

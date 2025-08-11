@@ -1,0 +1,681 @@
+﻿@model HRM.ViewModels.BranchViewModel
+@{
+    ViewData["Title"] = "Add Branch";
+    Layout = "_Layout";
+}
+
+<div class="dashboard-container">
+    <!-- Page-Level Loader -->
+    <div class="loader-wrapper" style="display: none;">
+        <div class="loader-container">
+            <div class="loader-animation">
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+            </div>
+            <div class="loader-text">Processing...</div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" style="display: none;">
+        <div class="toast-message">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="toast-text"></span>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="page-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="page-info">
+                    <h1 class="page-title">Add Branch</h1>
+                    <p class="page-subtitle">Create a new branch for @(ViewBag.CurrentBranchUser?.BranchName ?? "Admin")</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a asp-action="Dashboard" asp-controller="Admin">Dashboard</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Add Branch</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a asp-action="Dashboard" asp-controller="Admin" class="action-btn" data-bs-toggle="tooltip" title="Back to Dashboard">
+                    <i class="fas fa-arrow-left"></i>
+                    Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-plus-circle"></i>
+                New Branch
+            </h2>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="AddBranch" method="post" class="form-container" id="addBranchForm">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="BranchId" class="form-label">Branch ID</label>
+                            <div class="input-group">
+                                <span class="input-icon"><i class="fas fa-id-badge"></i></span>
+                                <input asp-for="BranchId" class="form-input" id="branchId" required placeholder="Enter Branch ID" />
+                            </div>
+                            <span asp-validation-for="BranchId" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="BranchName" class="form-label">Branch Name</label>
+                            <div class="input-group">
+                                <span class="input-icon"><i class="fas fa-building"></i></span>
+                                <input asp-for="BranchName" class="form-input" id="branchName" required placeholder="Enter Branch Name" />
+                            </div>
+                            <span asp-validation-for="BranchName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="BranchDistrict" class="form-label">Branch District</label>
+                            <div class="input-group">
+                                <span class="input-icon"><i class="fas fa-map"></i></span>
+                                <input asp-for="BranchDistrict" class="form-input" required placeholder="Enter District" />
+                            </div>
+                            <span asp-validation-for="BranchDistrict" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="BranchLocation" class="form-label">Branch Location</label>
+                            <div class="input-group">
+                                <span class="input-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                <input asp-for="BranchLocation" class="form-input" required placeholder="Enter Location" />
+                            </div>
+                            <span asp-validation-for="BranchLocation" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label class="form-check-label" for="ManualEntry">
+                                <input asp-for="ManualEntry" class="form-check-input" id="manualEntry" />
+                                Manual Entry (Bypass employee master validation)
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="suggestions-dropdown" id="suggestions"></div>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="action-btn primary-btn" data-bs-toggle="tooltip" title="Add Branch">
+                            <i class="fas fa-plus"></i>
+                            Add Branch
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --info-color: #06b6d4;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Loader Styles */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .loader-container {
+            text-align: center;
+        }
+
+        .loader-animation {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .loader-circle {
+            width: 15px;
+            height: 15px;
+            margin: 0 5px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+            .loader-circle:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .loader-circle:nth-child(3) {
+                animation-delay: 0.4s;
+            }
+
+        .loader-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+        }
+
+        @@keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+        }
+
+        .toast-message {
+            background: var(--danger-color);
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+        }
+
+            .toast-message i {
+                font-size: 16px;
+            }
+
+        @@keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Header Section */
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .page-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+            letter-spacing: -0.025em;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin: 4px 0 0 0;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin: 8px 0 0 0;
+        }
+
+        .breadcrumb-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-secondary);
+        }
+
+            .action-btn:hover {
+                background: var(--primary-color);
+                color: white;
+                border-color: var(--primary-color);
+                transform: translateY(-1px);
+                box-shadow: var(--shadow);
+            }
+
+        .primary-btn {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+            .primary-btn:hover {
+                background: var(--primary-dark);
+                border-color: var(--primary-dark);
+            }
+
+        /* Content Card */
+        .content-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border-color);
+            background: #f8fafc;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 800px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1rem;
+            z-index: 10;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+            .form-input:focus {
+                outline: none;
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            }
+
+            .form-input:invalid:not(:placeholder-shown) {
+                border-color: var(--danger-color);
+            }
+
+        .text-danger {
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            color: var(--danger-color);
+        }
+
+        /* Manual Entry Checkbox */
+        .form-check-input {
+            margin-right: 8px;
+            accent-color: var(--primary-color);
+        }
+
+        .form-check-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        /* Suggestions Dropdown */
+        .suggestions-dropdown {
+            position: absolute;
+            width: 100%;
+            max-width: 400px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 0.5rem;
+        }
+
+        .suggestion-item {
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+            .suggestion-item:hover {
+                background: rgba(37, 99, 235, 0.05);
+                color: var(--primary-color);
+            }
+
+        .suggestion-empty, .suggestion-error {
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .suggestion-error {
+            color: var(--danger-color);
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 1024px) {
+            .dashboard-container {
+                padding: 16px;
+            }
+
+            .card-header {
+                padding: 20px 24px;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .card-header {
+                padding: 16px 20px;
+            }
+
+            .card-body {
+                padding: 1rem !important;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .page-title {
+                font-size: 24px;
+            }
+
+            .page-subtitle {
+                font-size: 14px;
+            }
+
+            .action-btn {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+            }
+
+            .toast-message {
+                max-width: 90%;
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/additional-methods.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Initialize Bootstrap tooltips
+            $('[data-bs-toggle="tooltip"]').tooltip();
+
+            // Show page-level loader when navigating
+            $('a').on('click', function () {
+                if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#')) {
+                    $('.loader-wrapper').css('display', 'flex');
+                }
+            });
+
+            // Hide page-level loader when page loads
+            $(window).on('load', function () {
+                setTimeout(function () {
+                    $('.loader-wrapper').css('display', 'none');
+                }, 500);
+            });
+
+            // Form validation
+            $('#addBranchForm').validate({
+                rules: {
+                    BranchId: { required: true },
+                    BranchName: { required: true },
+                    BranchDistrict: { required: true },
+                    BranchLocation: { required: true }
+                },
+                messages: {
+                    BranchId: "Please enter a valid Branch ID",
+                    BranchName: "Please enter a Branch Name",
+                    BranchDistrict: "Please enter a District",
+                    BranchLocation: "Please enter a Location"
+                },
+                errorElement: 'span',
+                errorClass: 'text-danger',
+                highlight: function (element) {
+                    $(element).addClass('is-invalid');
+                },
+                unhighlight: function (element) {
+                    $(element).removeClass('is-invalid');
+                },
+                submitHandler: function (form) {
+                    $('.loader-wrapper').css('display', 'flex');
+                    form.submit();
+                }
+            });
+
+            // Manual Entry Toggle
+            $('#manualEntry').on('change', function () {
+                if ($(this).is(':checked')) {
+                    $('#suggestions').empty();
+                    $('#branchId, #branchName').off('input'); // Disable suggestions
+                } else {
+                    bindSuggestions(); // Re-enable suggestions
+                }
+            });
+
+            // AJAX suggestions
+            function bindSuggestions() {
+                $('#branchId, #branchName').on('input', function () {
+                    var query = $(this).val();
+                    console.log('Fetching suggestions for query:', query);
+                    if (query.length > 2 && !$('#manualEntry').is(':checked')) {
+                        $.ajax({
+                            url: '/Admin/GetSuggestions',
+                            type: 'GET',
+                            data: { query: query, userType: 'Branch' },
+                            success: function (data) {
+                                console.log('Suggestions received:', data);
+                                $('#suggestions').empty();
+                                if (data.length === 0) {
+                                    $('#suggestions').append('<div class="suggestion-empty">No suggestions found</div>');
+                                } else {
+                                    data.forEach(function (item) {
+                                        $('#suggestions').append(
+                                            `<div class="suggestion-item" data-id="${item.id}" data-name="${item.name}">${item.id} - ${item.name}</div>`
+                                        );
+                                    });
+                                    $('.suggestion-item').click(function (e) {
+                                        e.preventDefault();
+                                        $('#branchId').val($(this).data('id'));
+                                        $('#branchName').val($(this).data('name'));
+                                        $('#suggestions').empty();
+                                    });
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                console.error('Error fetching suggestions:', error, xhr.responseText);
+                                $('#suggestions').empty().append('<div class="suggestion-error">Error fetching suggestions</div>');
+                                showToast('Failed to load suggestions. Please try again.');
+                            }
+                        });
+                    } else {
+                        $('#suggestions').empty();
+                    }
+                });
+            }
+
+            // Initialize suggestions if manual entry is not checked
+            if (!$('#manualEntry').is(':checked')) {
+                bindSuggestions();
+            }
+
+            // Show toast for errors
+            function showToast(message) {
+                $('.toast-text').text(message);
+                $('.toast-container').css('display', 'block');
+                setTimeout(function () {
+                    $('.toast-container').css('display', 'none');
+                }, 6000);
+            }
+
+            // Show validation errors as toast
+        @if (!ViewData.ModelState.IsValid)
+        {
+            foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <text>showToast("@error.ErrorMessage"); </text>
+            }
+        }
+                });
+    </script>
+}

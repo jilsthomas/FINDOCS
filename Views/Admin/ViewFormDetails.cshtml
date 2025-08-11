@@ -1,0 +1,907 @@
+﻿@using System.IO
+@using System.Linq
+@model HRM.ViewModels.FormSubmissionViewModel
+@{
+    ViewData["Title"] = "Form Details";
+    Layout = "_Layout";
+}
+
+<div class="dashboard-container">
+    <!-- Page-Level Loader -->
+    <div class="loader-wrapper" style="display: none;">
+        <div class="loader-container">
+            <div class="loader-animation">
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+            </div>
+            <div class="loader-text">Processing...</div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" style="display: none;">
+        <div class="toast-message">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="toast-text"></span>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="page-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="page-info">
+                    <h1 class="page-title">Form Details</h1>
+                    <p class="page-subtitle">Viewing form for @(ViewBag.CurrentBranchUser?.BranchName ?? "Admin") as of @DateTime.Now.ToString("MMM dd, yyyy")</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a asp-action="AuditLogs" asp-controller="Admin">Audit Logs</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Details</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a asp-action="AuditLogs" asp-controller="Admin" class="action-btn" data-bs-toggle="tooltip" title="Back to Audit Logs">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Audit Logs
+                </a>
+                <a asp-action="Dashboard" asp-controller="Admin" class="action-btn" data-bs-toggle="tooltip" title="Back to Dashboard">
+                    <i class="fas fa-arrow-left"></i>
+                    Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-file-alt"></i>
+                Form #@Model.FormId
+            </h2>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="info-group">
+                        <label class="info-label">Employee Information</label>
+                        <div class="info-value primary-text">@Model.EmployeeName</div>
+                        <div class="info-value">@Model.EmployeeCode</div>
+                    </div>
+                    <div class="info-group">
+                        <label class="info-label">HR Employee Code</label>
+                        <div class="info-value">@Model.HREmployeeCode</div>
+                    </div>
+                    <div class="info-group">
+                        <label class="info-label">Submission Date</label>
+                        <div class="info-value">@Model.SubmissionDate.ToString("MMM dd, yyyy - hh:mm tt")</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-group">
+                        <label class="info-label">Branch Information</label>
+                        <div class="info-value primary-text">@Model.BranchName</div>
+                        <div class="info-value">ID: @Model.BranchId</div>
+                        <div class="info-value">@Model.BranchDistrict, @Model.BranchLocation</div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="info-group">
+                        <label class="info-label">Status</label>
+                        <div>
+                            <span class="status-badge status-@(Model.Status.ToLower())">
+                                @if (Model.Status == "Pending")
+                                {
+                                    <i class="fas fa-exclamation-circle"></i>
+                                }
+                                else if (Model.Status == "Approved")
+                                {
+                                    <i class="fas fa-check-circle"></i>
+                                }
+                                else if (Model.Status == "Rejected")
+                                {
+                                    <i class="fas fa-times-circle"></i>
+                                }
+                                else
+                                {
+                                    <i class="fas fa-info-circle"></i>
+                                }
+                                @Model.Status
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-3">
+                <div class="col-md-6">
+                    <div class="info-group">
+                        <label class="info-label">Employee Comment</label>
+                        <div class="comment-box">
+                            @(string.IsNullOrEmpty(Model.Comment) ? "No comment provided" : Model.Comment)
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-group">
+                        <label class="info-label">HR Comment</label>
+                        <div class="comment-box">
+                            @(string.IsNullOrEmpty(Model.HRComment) ? "No HR comment provided" : Model.HRComment)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h2 class="card-title">
+                    <i class="fas fa-paperclip"></i>
+                    Attachments
+                    <span class="total-count">@Model.Files.Count() File(s)</span>
+                </h2>
+                @if (Model.Files.Any())
+                {
+                    <div class="row g-4">
+                        @foreach (var file in Model.Files)
+                        {
+                            var extension = System.IO.Path.GetExtension(file.FileName).ToLowerInvariant();
+                            var isImage = new[] { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp" }.Contains(extension);
+                            var fileConfig = extension switch
+                            {
+                                ".pdf" => new { Icon = "fas fa-file-pdf", Color = "text-danger", BgColor = "bg-danger-subtle", LoaderClass = "file-loader-pdf" },
+                                ".doc" or ".docx" => new { Icon = "fas fa-file-word", Color = "text-primary", BgColor = "bg-primary-subtle", LoaderClass = "file-loader-word" },
+                                ".xls" or ".xlsx" => new { Icon = "fas fa-file-excel", Color = "text-success", BgColor = "bg-success-subtle", LoaderClass = "file-loader-excel" },
+                                ".jpg" or ".jpeg" or ".png" or ".gif" or ".bmp" or ".webp" => new { Icon = "fas fa-image", Color = "text-info", BgColor = "bg-info-subtle", LoaderClass = "file-loader-image" },
+                                _ => new { Icon = "fas fa-file", Color = "text-secondary", BgColor = "bg-secondary-subtle", LoaderClass = "file-loader-default" }
+                            };
+
+                            <div class="col-md-4">
+                                <div class="attachment-card position-relative">
+                                    <div class="file-loader @fileConfig.LoaderClass" style="display: none;">
+                                        <div class="loader-container">
+                                            <div class="loader-animation">
+                                                <div class="loader-circle"></div>
+                                                <div class="loader-circle"></div>
+                                                <div class="loader-circle"></div>
+                                            </div>
+                                            <div class="loader-text">Processing...</div>
+                                        </div>
+                                    </div>
+                                    <div class="p-3">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="file-icon @fileConfig.BgColor">
+                                                <i class="@fileConfig.Icon @fileConfig.Color"></i>
+                                            </div>
+                                            <div class="file-info">
+                                                <div class="file-name text-truncate" style="max-width: 200px;">@file.FileName</div>
+                                                <div class="file-size">@Math.Round((double)file.FileSize / 1024, 1) KB</div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="file-date">@file.UploadedAt.ToString("MMM dd, yyyy")</div>
+                                            <div class="file-actions">
+                                                @if (isImage)
+                                                {
+                                                    <button class="action-btn view-btn preview-image"
+                                                            data-url="@Url.Action("DownloadFile", "Admin", new { fileId = file.FileId })"
+                                                            data-loader=".file-loader.@fileConfig.LoaderClass"
+                                                            data-bs-toggle="tooltip" title="Preview Image">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                }
+                                                <a href="@Url.Action("DownloadFile", "Admin", new { fileId = file.FileId })"
+                                                   class="action-btn view-btn download-file"
+                                                   data-loader=".file-loader.@fileConfig.LoaderClass"
+                                                   data-bs-toggle="tooltip" title="Download File">
+                                                    <i class="fas fa-download"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        @if (isImage)
+                                        {
+                                            <div class="mt-2 text-center">
+                                                <img src="@Url.Action("DownloadFile", "Admin", new { fileId = file.FileId })"
+                                                     class="preview-thumbnail img-fluid"
+                                                     alt="@file.FileName"
+                                                     data-url="@Url.Action("DownloadFile", "Admin", new { fileId = file.FileId })"
+                                                     data-loader=".file-loader.@fileConfig.LoaderClass">
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <div class="empty-title">No Attachments Found</div>
+                        <div class="empty-description">Files will appear here when uploaded.</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Preview Modal -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">Image Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-4">
+                <img id="modalPreviewImage" src="" class="img-fluid rounded" alt="Preview" style="max-height: 70vh;">
+            </div>
+            <div class="modal-footer border-0">
+                <a id="modalDownloadLink" href="#" class="action-btn" data-bs-toggle="tooltip" title="Download Image">
+                    <i class="fas fa-download"></i>
+                    Download
+                </a>
+                <button type="button" class="action-btn" data-bs-dismiss="modal">
+                    <i class="fas fa-times"></i>
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --info-color: #06b6d4;
+        }
+
+        /* Base Styles */
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Page-Level Loader Styles */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        /* File Loader Styles */
+        .file-loader {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            border-radius: var(--radius);
+        }
+
+        .file-loader-image .loader-circle {
+            background-color: var(--info-color);
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .file-loader-pdf .loader-circle {
+            background-color: var(--danger-color);
+            animation: spin 1.2s infinite linear;
+        }
+
+        .file-loader-word .loader-circle {
+            background-color: var(--primary-color);
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+        .file-loader-excel .loader-circle {
+            background-color: var(--success-color);
+            animation: scale 1.5s infinite ease-in-out;
+        }
+
+        .file-loader-default .loader-circle {
+            background-color: var(--secondary-color);
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+        .loader-container {
+            text-align: center;
+        }
+
+        .loader-animation {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .loader-circle {
+            width: 15px;
+            height: 15px;
+            margin: 0 5px;
+            border-radius: 50%;
+        }
+
+            .loader-circle:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .loader-circle:nth-child(3) {
+                animation-delay: 0.4s;
+            }
+
+        .loader-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+        }
+
+        @@keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @@keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        @@keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @@keyframes scale {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+        }
+
+        .toast-message {
+            background: var(--danger-color);
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+        }
+
+            .toast-message i {
+                font-size: 16px;
+            }
+
+        @@keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Header Section */
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .page-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+            letter-spacing: -0.025em;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin: 4px 0 0 0;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin: 8px 0 0 0;
+        }
+
+        .breadcrumb-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-secondary);
+        }
+
+            .action-btn:hover {
+                background: var(--primary-color);
+                color: white;
+                border-color: var(--primary-color);
+                transform: translateY(-1px);
+                box-shadow: var(--shadow);
+            }
+
+        /* Content Card */
+        .content-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border-color);
+            background: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .total-count {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Form Information */
+        .info-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+        }
+
+        .primary-text {
+            color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.05);
+            border-color: rgba(37, 99, 235, 0.2);
+            font-weight: 600;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-default {
+            background: #e2e8f0;
+            color: var(--text-secondary);
+        }
+
+        /* Comments */
+        .comment-box {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1rem;
+            min-height: 80px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        /* Attachments */
+        .attachment-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+            .attachment-card:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow);
+            }
+
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .file-info {
+            min-width: 0;
+        }
+
+        .file-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+
+        .file-size, .file-date {
+            color: var(--text-muted);
+            font-size: 0.825rem;
+            margin-top: 0.25rem;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .view-btn {
+            width: 36px;
+            height: 36px;
+            justify-content: center;
+        }
+
+        .preview-thumbnail {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+            .preview-thumbnail:hover {
+                transform: scale(1.02);
+            }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .empty-description {
+            font-size: 14px;
+        }
+
+        /* Modal */
+        .modal-content {
+            border: none;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            padding: 1.5rem 1.5rem 0;
+        }
+
+        .modal-footer {
+            padding: 0 1.5rem 1.5rem;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 1024px) {
+            .dashboard-container {
+                padding: 16px;
+            }
+
+            .card-header {
+                padding: 20px 24px;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .card-header {
+                padding: 16px 20px;
+            }
+
+            .card-body {
+                padding: 1rem !important;
+            }
+
+            .info-group {
+                margin-bottom: 1rem;
+            }
+
+            .attachment-card {
+                padding: 1rem;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .page-title {
+                font-size: 24px;
+            }
+
+            .action-btn {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .file-actions {
+                flex-direction: column;
+                gap: 4px;
+                align-items: flex-end;
+            }
+
+            .toast-message {
+                max-width: 90%;
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function () {
+            // Initialize Bootstrap tooltips
+            $('[data-bs-toggle="tooltip"]').tooltip();
+
+            // Show page-level loader when navigating
+            $('a').each(function () {
+                if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#') && !$(this).hasClass('download-file')) {
+                    $(this).on('click', function () {
+                        $('.loader-wrapper').css('display', 'flex');
+                    });
+                }
+            });
+
+            // Hide page-level loader when page loads
+            $(window).on('load', function () {
+                setTimeout(function () {
+                    $('.loader-wrapper').css('display', 'none');
+                }, 500);
+            });
+
+            // Image preview
+            $('.preview-image, .preview-thumbnail').click(function (e) {
+                e.preventDefault();
+                var imageUrl = $(this).data('url');
+                var loaderSelector = $(this).data('loader');
+                $(loaderSelector).css('display', 'flex');
+                $('#modalPreviewImage').attr('src', imageUrl);
+                $('#modalDownloadLink').attr('href', imageUrl);
+                $('#imagePreviewModal').modal('show');
+                console.log('Preview Image:', imageUrl);
+            });
+
+            // File download
+            $('.download-file').click(function (e) {
+                var loaderSelector = $(this).data('loader');
+                $(loaderSelector).css('display', 'flex');
+                setTimeout(function () {
+                    $(loaderSelector).css('display', 'none');
+                }, 1000); // Simulate download delay
+                console.log('Download File:', $(this).attr('href'));
+            });
+
+            // Handle image load/error
+            $('#modalPreviewImage').on('load', function () {
+                $('.file-loader').css('display', 'none');
+                $(this).removeClass('loading');
+                console.log('Image Loaded Successfully');
+            }).on('error', function () {
+                $('.file-loader').css('display', 'none');
+                $(this).attr('src', 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGVkZWRlIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+PC9zdmc+');
+                console.error('Image Failed to Load');
+            });
+
+            // Show toast for errors
+            function showToast(message) {
+                $('.toast-text').text(message);
+                $('.toast-container').css('display', 'block');
+                setTimeout(function () {
+                    $('.toast-container').css('display', 'none');
+                }, 6000);
+            }
+        });
+    </script>
+}

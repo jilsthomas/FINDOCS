@@ -1,0 +1,59 @@
+﻿@model HRM.ViewModels.CreateHRViewModel
+@{
+    ViewData["Title"] = "Create HR User";
+}
+<h2>Create HR User</h2>
+<form asp-action="CreateHR" method="post">
+    <div class="form-group">
+        <label for="EmployeeCode">Employee Code</label>
+        <input asp-for="EmployeeCode" class="form-control" id="employeeCode" required />
+    </div>
+    <div class="form-group">
+        <label for="EmployeeName">Employee Name</label>
+        <input asp-for="EmployeeName" class="form-control" id="employeeName" required />
+    </div>
+    <div id="suggestions" class="list-group"></div>
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#employeeCode, #employeeName').on('input', function () {
+                var query = $(this).val();
+                if (query.length > 2) {
+                    $.ajax({
+                        url: '/Admin/GetSuggestions',
+                        data: { query: query, userType: '' },
+                        success: function (data) {
+                            $('#suggestions').empty();
+                            data.forEach(function (item) {
+                                $('#suggestions').append(
+                                    `<a href="#" class="list-group-item list-group-item-action" data-id="${item.id}" data-name="${item.name}">${item.id} - ${item.name}</a>`
+                                );
+                            });
+                            $('.list-group-item').click(function (e) {
+                                e.preventDefault();
+                                $('#employeeCode').val($(this).data('id'));
+                                $('#employeeName').val($(this).data('name'));
+                                $('#suggestions').empty();
+                            });
+                        }
+                    });
+                } else {
+                    $('#suggestions').empty();
+                }
+            });
+        });
+    </script>
+}

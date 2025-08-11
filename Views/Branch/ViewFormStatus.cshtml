@@ -1,0 +1,894 @@
+﻿@using HRM.ViewModels
+@model List<FormSubmissionViewModel>
+@{
+    ViewData["Title"] = "Form Status";
+    Layout = "_Layout";
+}
+
+<div class="dashboard-container">
+    <!-- Loader -->
+    <div class="loader-wrapper" style="display: none;">
+        <div class="loader-container">
+            <div class="loader-animation">
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+            </div>
+            <div class="loader-text">Processing...</div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" style="display: none;">
+        <div class="toast-message">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="toast-text"></span>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="page-icon">
+                    <i class="fas fa-list-check"></i>
+                </div>
+                <div class="page-info">
+                    <h1 class="page-title">Form Status</h1>
+                    <p class="page-subtitle">Managing forms for @(ViewBag.CurrentBranchUser?.BranchName ?? "Branch User") as of @DateTime.Now.ToString("MMM dd, yyyy")</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a asp-controller="Branch" asp-action="Notifications" class="action-btn notifications-btn" data-bs-toggle="tooltip" title="View Notifications">
+                    <i class="fas fa-bell"></i>
+                    Notifications
+                    @if (ViewBag.UnreadNotificationCount > 0)
+                    {
+                        <span class="notification-count badge bg-danger rounded-circle" style="font-size: 0.48rem;">@ViewBag.UnreadNotificationCount</span>
+                    }
+                </a>
+                <a asp-controller="Branch" asp-action="Dashboard" class="action-btn back-btn" data-bs-toggle="tooltip" title="Back to Dashboard">
+                    <i class="fas fa-arrow-left"></i>
+                    Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Card -->
+    <div class="content-card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-list-ul"></i>
+                Form Submissions
+            </h2>
+            <span class="total-count">@Model.Count Forms</span>
+        </div>
+
+        <!-- Filter Form -->
+        <div class="filter-container p-3">
+            <form method="get" class="search-form">
+                <div class="input-group shadow-sm">
+                    <input type="text" id="searchInput" class="form-control border-0 ps-3" placeholder="Search by employee or branch...">
+                    <select id="statusFilter" class="form-select border-0" style="max-width: 120px;">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                    <button type="button" id="resetFilters" class="btn btn-outline-primary">
+                        <i class="fas fa-undo me-2"></i>Reset
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <div class="table-wrapper">
+                @if (Model.Any())
+                {
+                    <table class="notifications-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <a href="#" class="text-decoration-none d-flex align-items-center sortable" data-sort="formId">
+                                        <span>Form #</span>
+                                        <i class="fas fa-sort ms-2 small text-muted"></i>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="#" class="text-decoration-none d-flex align-items-center sortable" data-sort="employeeName">
+                                        <span>Employee</span>
+                                        <i class="fas fa-sort ms-2 small text-muted"></i>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="#" class="text-decoration-none d-flex align-items-center sortable" data-sort="branchName">
+                                        <span>Branch</span>
+                                        <i class="fas fa-sort ms-2 small text-muted"></i>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="#" class="text-decoration-none d-flex align-items-center sortable" data-sort="submissionDate">
+                                        <span>Submitted</span>
+                                        <i class="fas fa-sort ms-2 small text-muted"></i>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="#" class="text-decoration-none d-flex align-items-center sortable" data-sort="status">
+                                        <span>Status</span>
+                                        <i class="fas fa-sort ms-2 small text-muted"></i>
+                                    </a>
+                                </th>
+                                <th class="actions-column">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var form in Model)
+                            {
+                                <tr class="table-row" data-id="@form.FormId">
+                                    <td class="fw-semibold">#@form.FormId</td>
+                                    <td>
+                                        <div class="notification-message">
+                                            <i class="fas fa-user text-primary me-2"></i>
+                                            <span>@(form.EmployeeName.Length > 50 ? form.EmployeeName.Substring(0, 50) + "..." : form.EmployeeName)</span>
+                                        </div>
+                                        <div class="text-muted small">@form.EmployeeCode</div>
+                                    </td>
+                                    <td>@form.BranchName</td>
+                                    <td>
+                                        <div class="notification-date">@form.SubmissionDate.ToString("MMM dd, yyyy")</div>
+                                        <div class="notification-time">@form.SubmissionDate.ToString("hh:mm tt")</div>
+                                    </td>
+                                    <td class="status-cell">
+                                        <span class="status-badge status-@(form.Status.ToLower())">
+                                            @if (form.Status == "Pending")
+                                            {
+                                                <i class="fas fa-exclamation-circle"></i>
+                                            }
+                                            else if (form.Status == "Approved")
+                                            {
+                                                <i class="fas fa-check-circle"></i>
+                                            }
+                                            else if (form.Status == "Rejected")
+                                            {
+                                                <i class="fas fa-times-circle"></i>
+                                            }
+                                            @form.Status
+                                        </span>
+                                    </td>
+                                    <td class="actions-cell">
+                                        <div class="action-buttons">
+                                            <a asp-action="ViewFormDetails" asp-controller="Branch" asp-route-formId="@form.FormId" class="action-btn view-btn" data-bs-toggle="tooltip" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            @if (form.Status == "Pending")
+                                            {
+                                                <a asp-action="EditForm" asp-controller="Branch" asp-route-formId="@form.FormId" class="action-btn edit-btn" data-bs-toggle="tooltip" title="Edit Form">
+                                                    <i class="fas fa-pencil-alt"></i>
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="empty-title">No Forms Found</div>
+                        <div class="empty-description">There are no form submissions to display at the moment.</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 8px 12px -2px rgb(0 0 0 / 0.1), 0 3px 5px -3px rgb(0 0 0 / 0.1); /* Reduced from 10px 15px and 4px 6px (80%) */
+            --radius: 6px; /* Reduced from 8px (80%) */
+            --radius-lg: 10px; /* Reduced from 12px (80%) */
+        }
+
+        /* Base Styles */
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 11px; /* Reduced from 14px (80%) */
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .dashboard-container {
+            max-width: 1120px; /* Reduced from 1400px (80%) */
+            margin: 0 auto;
+            padding: 19px; /* Reduced from 24px (80%) */
+        }
+
+        /* Loader Styles */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px); /* Reduced from 5px (80%) */
+        }
+
+        .loader-container {
+            text-align: center;
+        }
+
+        .loader-animation {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px; /* Reduced from 20px (80%) */
+        }
+
+        .loader-circle {
+            width: 12px; /* Reduced from 15px (80%) */
+            height: 12px; /* Reduced from 15px (80%) */
+            margin: 0 4px; /* Reduced from 5px (80%) */
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+            .loader-circle:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .loader-circle:nth-child(3) {
+                animation-delay: 0.4s;
+            }
+
+        .loader-text {
+            font-size: 0.88rem; /* Reduced from 1.1rem (80%) */
+            font-weight: 500;
+            color: var(--primary-color);
+            letter-spacing: 0.4px; /* Reduced from 0.5px (80%) */
+        }
+
+        @@keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px); /* Reduced from -15px (80%) */
+            }
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 16px; /* Reduced from 20px (80%) */
+            right: 16px; /* Reduced from 20px (80%) */
+            z-index: 10000;
+        }
+
+        .toast-message {
+            background: var(--danger-color);
+            color: white;
+            padding: 10px 16px; /* Reduced from 12px 20px (80%) */
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Original alignment */
+            font-size: 11px; /* Reduced from 14px (80%) */
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+            max-width: 320px; /* Reduced from 400px (80%) */
+        }
+
+            .toast-message i {
+                font-size: 13px; /* Reduced from 16px (80%) */
+            }
+
+        @@keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Header Section */
+        .page-header {
+            margin-bottom: 26px; /* Reduced from 32px (80%) */
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px; /* Original alignment */
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px; /* Original alignment */
+        }
+
+        .page-icon {
+            width: 38px; /* Reduced from 48px (80%) */
+            height: 38px; /* Reduced from 48px (80%) */
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px; /* Reduced from 20px (80%) */
+            box-shadow: var(--shadow);
+        }
+
+        .page-title {
+            font-size: 22px; /* Reduced from 28px (80%) */
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+            letter-spacing: -0.025em; /* Original alignment */
+        }
+
+        .page-subtitle {
+            font-size: 13px; /* Reduced from 16px (80%) */
+            color: var(--text-secondary);
+            margin: 4px 0 0 0; /* Original alignment */
+        }
+
+        .total-count {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px; /* Original alignment */
+            position: relative;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px; /* Original alignment */
+            padding: 6px 13px; /* Reduced from 8px 16px (80%) */
+            border-radius: var(--radius);
+            font-size: 10px; /* Reduced from 13px (80%) */
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-secondary);
+        }
+
+            .action-btn:hover {
+                background: var(--primary-color);
+                color: white;
+                border-color: var(--primary-color);
+                transform: translateY(-1px);
+                box-shadow: var(--shadow);
+            }
+
+        .notification-count {
+            position: absolute;
+            top: -3px; /* Reduced from -4px (80%) */
+            right: -3px; /* Reduced from -4px (80%) */
+            min-width: 14px; /* Reduced from 18px (80%) */
+            height: 14px; /* Reduced from 18px (80%) */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 19px 26px; /* Reduced from 24px 32px (80%) */
+            border-bottom: 1px solid var(--border-color);
+            background: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; /* Original alignment */
+        }
+
+        .card-title {
+            font-size: 16px; /* Reduced from 20px (80%) */
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Original alignment */
+        }
+
+        /* Filter Form */
+        .filter-container {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-form .input-group {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .search-form .form-control, .search-form .form-select {
+            background-color: #fff;
+            transition: all 0.3s ease;
+            font-size: 0.72rem; /* Reduced from 0.9rem (80%) */
+            padding: 0.48rem 0.8rem; /* Reduced from 0.6rem 1rem (80%) */
+        }
+
+            .search-form .form-control:focus, .search-form .form-select:focus {
+                box-shadow: 0 0 4px rgba(37, 99, 235, 0.3); /* Reduced from 5px (80%) */
+                border-color: var(--primary-color);
+            }
+
+        .search-form .btn-outline-primary {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            font-size: 0.72rem; /* Reduced from 0.9rem (80%) */
+            padding: 0.48rem 0.8rem; /* Reduced from 0.6rem 1rem (80%) */
+        }
+
+            .search-form .btn-outline-primary:hover {
+                background: var(--primary-color);
+                color: white;
+                transform: translateY(-1px);
+                box-shadow: var(--shadow);
+            }
+
+        /* Table */
+        .table-container {
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .notifications-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .notifications-table th {
+                background: #f8fafc;
+                padding: 13px 16px; /* Reduced from 16px 20px (80%) */
+                text-align: left;
+                font-size: 9.6px; /* Reduced from 12px (80%) */
+                font-weight: 600;
+                color: var(--text-secondary);
+                text-transform: uppercase;
+                letter-spacing: 0.05em; /* Original alignment */
+                border-bottom: 1px solid var(--border-color);
+                white-space: nowrap;
+            }
+
+            .notifications-table td {
+                padding: 16px; /* Reduced from 20px (80%) */
+                border-bottom: 1px solid var(--border-color);
+                vertical-align: middle;
+            }
+
+        .table-row:hover {
+            background: #f8fafc;
+        }
+
+        .actions-column {
+            text-align: center;
+        }
+
+        /* Table Cell Styles */
+        .notification-message {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Original alignment */
+        }
+
+            .notification-message span {
+                font-weight: 500;
+                color: var(--text-primary);
+                font-size: 11px; /* Reduced from 14px (80%) */
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+        .notification-date {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 11px; /* Reduced from 14px (80%) */
+        }
+
+        .notification-time {
+            font-size: 9.6px; /* Reduced from 12px (80%) */
+            color: var(--text-muted);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px; /* Original alignment */
+            padding: 4.8px 9.6px; /* Reduced from 6px 12px (80%) */
+            border-radius: 16px; /* Reduced from 20px (80%) */
+            font-size: 9.6px; /* Reduced from 12px (80%) */
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px; /* Original alignment */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px; /* Original alignment */
+            padding: 6px; /* Reduced from 8px (80%) */
+            border-radius: var(--radius);
+            font-size: 10px; /* Reduced from 13px (80%) */
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-secondary);
+        }
+
+        .view-btn, .edit-btn {
+            width: 29px; /* Reduced from 36px (80%) */
+            height: 29px; /* Reduced from 36px (80%) */
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 64px 32px; /* Reduced from 80px 40px (80%) */
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 38px; /* Reduced from 48px (80%) */
+            margin-bottom: 13px; /* Reduced from 16px (80%) */
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 14px; /* Reduced from 18px (80%) */
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px; /* Reduced from 8px (80%) */
+        }
+
+        .empty-description {
+            font-size: 11px; /* Reduced from 14px (80%) */
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 1024px) {
+            .dashboard-container {
+                padding: 16px; /* Original alignment */
+            }
+
+            .card-header {
+                padding: 20px 24px; /* Original alignment */
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px; /* Original alignment */
+            }
+
+            .notifications-table th,
+            .notifications-table td {
+                padding: 12px 16px; /* Original alignment */
+            }
+
+            .card-header {
+                padding: 16px 20px; /* Original alignment */
+            }
+
+            .input-group {
+                flex-direction: column;
+                gap: 0.5rem; /* Original alignment */
+            }
+
+            .form-control, .form-select, .btn-outline-primary {
+                width: 100%;
+                border-radius: var(--radius-lg) !important;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .dashboard-container {
+                padding: 10px; /* Adjusted for better mobile fit */
+            }
+
+            .page-title {
+                font-size: 19px; /* Reduced from 24px (80%) */
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 4px; /* Original alignment */
+            }
+
+            .action-btn {
+                font-size: 9.6px; /* Reduced from 12px (80%) */
+                padding: 6px 12px; /* Original alignment */
+            }
+
+            .toast-message {
+                max-width: 90%; /* Original alignment */
+                font-size: 10px; /* Reduced from 14px for better mobile fit */
+            }
+
+            .form-control, .form-select, .btn-outline-primary {
+                font-size: 0.64rem; /* Reduced from 0.72rem for better mobile fit */
+                padding: 0.4rem 0.6rem; /* Adjusted for better mobile fit */
+            }
+
+            .notifications-table th,
+            .notifications-table td {
+                padding: 9.6px 12px; /* Reduced from 12px 16px (80%) */
+                font-size: 8px; /* Reduced from 9.6px for better mobile fit */
+            }
+
+            .status-badge {
+                padding: 4px 8px; /* Reduced from 4.8px 9.6px for better mobile fit */
+                font-size: 8px; /* Reduced from 9.6px for better mobile fit */
+            }
+
+            .notification-message span,
+            .notification-date {
+                font-size: 9px; /* Reduced from 11px for better mobile fit */
+            }
+
+            .notification-time {
+                font-size: 8px; /* Reduced from 9.6px for better mobile fit */
+            }
+
+            .empty-state {
+                padding: 48px 24px; /* Reduced from 64px 32px for better mobile fit */
+            }
+
+            .empty-icon {
+                font-size: 32px; /* Reduced from 38px for better mobile fit */
+            }
+
+            .empty-title {
+                font-size: 12px; /* Reduced from 14px for better mobile fit */
+            }
+
+            .empty-description {
+                font-size: 10px; /* Reduced from 11px for better mobile fit */
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .dashboard-container {
+                padding: 8px; /* Further reduced for very small screens */
+            }
+
+            .page-title {
+                font-size: 15px; /* Further reduced for very small screens */
+            }
+
+            .page-subtitle {
+                font-size: 9px; /* Reduced from 13px for better mobile fit */
+            }
+
+            .toast-message {
+                max-width: 90%; /* Original alignment */
+                font-size: 9px; /* Further reduced for very small screens */
+            }
+
+            .action-btn {
+                font-size: 8px; /* Further reduced for very small screens */
+            }
+
+            .form-control, .form-select, .btn-outline-primary {
+                font-size: 0.6rem; /* Further reduced for very small screens */
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function () {
+            // Initialize Bootstrap tooltips
+            $('[data-bs-toggle="tooltip"]').tooltip();
+
+            // Show loader when navigating
+            $('a').each(function () {
+                if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#')) {
+                    $(this).on('click', function () {
+                        $('.loader-wrapper').css('display', 'flex');
+                    });
+                }
+            });
+
+            // Hide loader when page loads
+            $(window).on('load', function () {
+                setTimeout(function () {
+                    $('.loader-wrapper').css('display', 'none');
+                }, 500);
+                // Log initial table data for debugging
+                console.log('Initial Table Rows:', $('.table-row').length);
+            });
+
+            // Show toast notification
+            function showToast(message) {
+                $('.toast-text').text(message);
+                $('.toast-container').css('display', 'block');
+                setTimeout(function () {
+                    $('.toast-container').css('display', 'none');
+                }, 6000);
+            }
+
+            // Filter functionality
+            $('#statusFilter, #searchInput').on('change keyup', function () {
+                const status = $('#statusFilter').val().toLowerCase();
+                const searchText = $('#searchInput').val().toLowerCase();
+
+                console.log('Filter Applied:', {
+                    statusFilter: status,
+                    searchText: searchText
+                });
+
+                $('.table-row').each(function () {
+                    const rowStatus = $(this).find('.status-badge').text().trim().toLowerCase();
+                    const rowText = $(this).text().toLowerCase();
+
+                    // Remove icon text (e.g., space before "Pending") by splitting and taking last word
+                    const cleanStatus = rowStatus.split(' ').pop();
+
+                    const statusMatch = status === '' || cleanStatus === status;
+                    const searchMatch = searchText === '' || rowText.includes(searchText);
+
+                    console.log('Row Check:', {
+                        rowId: $(this).data('id'),
+                        rowStatus: rowStatus,
+                        cleanStatus: cleanStatus,
+                        statusMatch: statusMatch,
+                        searchMatch: searchMatch
+                    });
+
+                    $(this).toggle(statusMatch && searchMatch);
+                });
+            });
+
+            // Reset filters
+            $('#resetFilters').on('click', function () {
+                $('#statusFilter').val('');
+                $('#searchInput').val('');
+                $('.table-row').show();
+                console.log('Filters Reset: All rows shown');
+            });
+
+            // Table sorting
+            $('.sortable').on('click', function (e) {
+                e.preventDefault();
+                const $th = $(this);
+                const sortKey = $th.data('sort');
+                const $table = $th.closest('table');
+                const $tbody = $table.find('tbody');
+                const isAsc = !$th.hasClass('sort-asc');
+
+                $('.sortable').removeClass('sort-asc sort-desc');
+                $th.addClass(isAsc ? 'sort-asc' : 'sort-desc');
+                $th.find('i').removeClass('fa-sort fa-sort-up fa-sort-down')
+                    .addClass(isAsc ? 'fa-sort-up' : 'fa-sort-down');
+
+                const rows = $tbody.find('tr').get();
+                rows.sort(function (a, b) {
+                    let aValue, bValue;
+                    if (sortKey === 'formId') {
+                        aValue = parseInt($(a).find('td:eq(0)').text().replace('#', ''));
+                        bValue = parseInt($(b).find('td:eq(0)').text().replace('#', ''));
+                    } else if (sortKey === 'employeeName') {
+                        aValue = $(a).find('td:eq(1)').text().toLowerCase();
+                        bValue = $(b).find('td:eq(1)').text().toLowerCase();
+                    } else if (sortKey === 'branchName') {
+                        aValue = $(a).find('td:eq(2)').text().toLowerCase();
+                        bValue = $(b).find('td:eq(2)').text().toLowerCase();
+                    } else if (sortKey === 'submissionDate') {
+                        aValue = new Date($(a).find('td:eq(3)').find('.notification-date').text());
+                        bValue = new Date($(b).find('td:eq(3)').find('.notification-date').text());
+                    } else if (sortKey === 'status') {
+                        aValue = $(a).find('.status-badge').text().trim().toLowerCase().split(' ').pop();
+                        bValue = $(b).find('.status-badge').text().trim().toLowerCase().split(' ').pop();
+                    }
+                    return isAsc ? (aValue > bValue ? 1 : -1) : (aValue < bValue ? 1 : -1);
+                });
+
+                $tbody.empty().append(rows);
+                console.log('Sorted Table:', {
+                    sortKey: sortKey,
+                    direction: isAsc ? 'Ascending' : 'Descending'
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,582 @@
+﻿@model HRM.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="dashboard-container">
+    <!-- Page-Level Loader -->
+    <div class="loader-wrapper" style="display: none;">
+        <div class="loader-container">
+            <div class="loader-animation">
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+            </div>
+            <div class="loader-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" style="display: none;">
+        <div class="toast-message">
+            <i class="fas fa-exclamation-circle"></i>
+            <span class="toast-text"></span>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="page-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <div class="page-info">
+                    <h1 class="page-title">Admin Dashboard</h1>
+                    <p class="page-subtitle">Overview for @(ViewBag.CurrentBranchUser?.BranchName ?? "Admin") as of @DateTime.Now.ToString("MMM dd, yyyy")</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a asp-action="AddBranch" class="action-btn" data-bs-toggle="tooltip" title="Add New Branch">
+                    <i class="fas fa-plus"></i>
+                    Add Branch
+                </a>
+                <a asp-action="AddHRUser" class="action-btn" data-bs-toggle="tooltip" title="Add New HR User">
+                    <i class="fas fa-user-plus"></i>
+                    Add HR User
+                </a>
+                <a asp-action="ResetPassword" class="action-btn" data-bs-toggle="tooltip" title="Reset Password">
+                    <i class="fas fa-key"></i>
+                    Reset Password
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-building"></i>
+                    Branches
+                    <span class="total-count">@Model.Branches.Count() Branch(es)</span>
+                </h2>
+                <div class="search-container">
+                    <input type="text" id="branchSearch" class="search-input" placeholder="Search branches...">
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive scrollable-table">
+                    <table class="table dashboard-table" id="branchesTable">
+                        <thead>
+                            <tr>
+                                <th>Branch ID</th>
+                                <th>Branch Name</th>
+                                <th>District</th>
+                                <th>Location</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody id="branchesTableBody">
+                            @foreach (var branch in Model.Branches)
+                            {
+                                <tr>
+                                    <td>@branch.BranchId</td>
+                                    <td class="primary-text">@branch.BranchName</td>
+                                    <td>@branch.BranchDistrict</td>
+                                    <td>@branch.BranchLocation</td>
+                                    <td>@branch.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-users"></i>
+                    HR Users
+                    <span class="total-count">@Model.HRUsers.Count() User(s)</span>
+                </h2>
+                <div class="search-container">
+                    <input type="text" id="hrSearch" class="search-input" placeholder="Search HR users...">
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive scrollable-table">
+                    <table class="table dashboard-table" id="hrUsersTable">
+                        <thead>
+                            <tr>
+                                <th>Employee Code</th>
+                                <th>Employee Name</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hrUsersTableBody">
+                            @foreach (var hr in Model.HRUsers)
+                            {
+                                <tr>
+                                    <td>@hr.EmployeeCode</td>
+                                    <td class="primary-text">@hr.EmployeeName</td>
+                                    <td>@hr.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+@section Styles {
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary-color: #6b7280;
+            --background-color: #f5f7fa;
+            --surface-color: #ffffff;
+            --border-color: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --radius: 10px;
+            --transition: all 0.2s ease;
+        }
+
+        /* Base Styles */
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .dashboard-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        /* Loader Styles */
+        .loader-wrapper {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+        }
+
+        .loader-container {
+            text-align: center;
+        }
+
+        .loader-animation {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .loader-circle {
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+
+        .loader-circle:nth-child(2) { animation-delay: 0.2s; }
+        .loader-circle:nth-child(3) { animation-delay: 0.4s; }
+
+        .loader-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        @@keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.7; }
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 10001;
+        }
+
+        .toast-message {
+            background: #dc2626;
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+            max-width: 380px;
+        }
+
+        .toast-message i {
+            font-size: 1rem;
+        }
+
+        @@keyframes slideIn {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Header Section */
+        .page-header {
+            margin-bottom: 40px;
+            background: var(--surface-color);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .page-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-color);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            box-shadow: var(--shadow);
+        }
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .page-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--surface-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .total-count {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            background: rgba(59, 130, 246, 0.1);
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 250px;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Scrollable Table */
+        .scrollable-table {
+            max-height: 300px; /* Shows ~5 rows initially */
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-color) var(--surface-color);
+        }
+
+        .scrollable-table::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollable-table::-webkit-scrollbar-track {
+            background: var(--surface-color);
+            border-radius: var(--radius);
+        }
+
+        .scrollable-table::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: var(--radius);
+        }
+
+        .scrollable-table::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Table Styles */
+        .dashboard-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .dashboard-table thead th {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--surface-color);
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .dashboard-table tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+
+        .dashboard-table tbody tr {
+            transition: var(--transition);
+        }
+
+        .dashboard-table tbody tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .dashboard-table .primary-text {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 1024px) {
+            .dashboard-container {
+                padding: 24px;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .card-body {
+                padding: 16px;
+            }
+
+            .search-input {
+                width: 200px;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .header-actions {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .action-btn {
+                flex: 1;
+                text-align: center;
+                padding: 8px 12px;
+            }
+
+            .card-title {
+                font-size: 1.125rem;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .dashboard-container {
+                padding: 16px;
+            }
+
+            .page-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .page-title {
+                font-size: 1.25rem;
+            }
+
+            .page-subtitle {
+                font-size: 0.75rem;
+            }
+
+            .action-btn {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+
+            .toast-message {
+                max-width: 90%;
+                font-size: 0.75rem;
+            }
+
+            .scrollable-table {
+                max-height: 250px;
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Initialize Bootstrap tooltips
+            $('[data-bs-toggle="tooltip"]').tooltip();
+
+            // Page loader handling only for action buttons
+            $('.action-btn').on('click', function (e) {
+                if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#')) {
+                    $('.loader-wrapper').fadeIn(200);
+                }
+            });
+
+            $(window).on('load', function () {
+                $('.loader-wrapper').fadeOut(300);
+            });
+
+            // Search functionality for Branches
+            $('#branchSearch').on('input', function () {
+                var searchText = $(this).val().toLowerCase();
+                $('#branchesTableBody tr').each(function () {
+                    var rowText = $(this).text().toLowerCase();
+                    $(this).toggle(rowText.includes(searchText));
+                });
+            });
+
+            // Search functionality for HR Users
+            $('#hrSearch').on('input', function () {
+                var searchText = $(this).val().toLowerCase();
+                $('#hrUsersTableBody tr').each(function () {
+                    var rowText = $(this).text().toLowerCase();
+                    $(this).toggle(rowText.includes(searchText));
+                });
+            });
+
+            // Toast notification
+            window.showToast = function(message) {
+                $('.toast-text').text(message);
+                $('.toast-container').fadeIn(200);
+                setTimeout(function () {
+                    $('.toast-container').fadeOut(300);
+                }, 5000);
+            };
+        });
+    </script>
+}

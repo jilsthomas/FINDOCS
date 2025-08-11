@@ -1,0 +1,949 @@
+﻿@model List<HRM.ViewModels.FormSubmissionViewModel>
+@{
+    ViewData["Title"] = "Form Status";
+    Layout = "_Layout";
+}
+
+<div class="dashboard-container">
+    <!-- HEADER SECTION -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="page-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div class="page-info">
+                    <h1 class="page-title">Form Submissions</h1>
+                    <p class="page-subtitle">Managing <span class="count-highlight">@Model.Count</span> form submissions</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a asp-controller="HR" asp-action="Notifications" class="notification-button" title="Notifications" data-bs-toggle="tooltip">
+                    <i class="fas fa-bell"></i>
+                    @if (ViewBag.UnreadNotificationCount > 0)
+                    {
+                        <span class="notification-count">@ViewBag.UnreadNotificationCount</span>
+                    }
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATISTICS CARDS -->
+    <div class="stats-container">
+        <div class="stat-card stat-total">
+            <div class="stat-icon-wrapper">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">@Model.Count</div>
+                <div class="stat-label">Total Submissions</div>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-pending">
+            <div class="stat-icon-wrapper">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">@Model.Count(f => f.Status == "Pending")</div>
+                <div class="stat-label">Pending Review</div>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-approved">
+            <div class="stat-icon-wrapper">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">@Model.Count(f => f.Status == "Approved")</div>
+                <div class="stat-label">Approved</div>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-rejected">
+            <div class="stat-icon-wrapper">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">@Model.Count(f => f.Status == "Rejected")</div>
+                <div class="stat-label">Rejected</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CARD -->
+    <div class="content-card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-list-ul"></i>
+                Recent Submissions
+            </h2>
+        </div>
+        
+        <!-- FILTERS -->
+        <div class="filters-section">
+            <div class="filter-group">
+                <label for="statusFilter" class="filter-label">
+                    <i class="fas fa-filter"></i>
+                    Filter by Status
+                </label>
+                <select class="filter-select" id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+            
+            <div class="search-group">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search employees, branches, or form IDs...">
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+            <div class="table-wrapper">
+                <table class="submissions-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Branch</th>
+                            <th>Form ID</th>
+                            <th>Submission Date</th>
+                            <th>Status</th>
+                            <th>Comments</th>
+                            <th class="actions-column">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var form in Model.OrderByDescending(f => f.SubmissionDate))
+                        {
+                            <tr class="table-row">
+                                <td class="employee-cell">
+                                    <div class="employee-info">
+                                        <div class="employee-avatar">
+                                            @(!string.IsNullOrEmpty(form.EmployeeName) ? form.EmployeeName[0].ToString().ToUpper() : "?")
+                                        </div>
+                                        <div class="employee-details">
+                                            <div class="employee-name">@form.EmployeeName</div>
+                                            <div class="employee-code">@form.EmployeeCode</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                
+                                <td class="branch-cell">
+                                    <div class="branch-name">@form.BranchName</div>
+                                    <div class="branch-district">@form.BranchDistrict</div>
+                                </td>
+                                
+                                <td class="form-id-cell">
+                                    <span class="form-id">#@form.FormId</span>
+                                </td>
+                                
+                                <td class="date-cell">
+                                    <div class="submission-date">@form.SubmissionDate.ToString("MMM dd, yyyy")</div>
+                                    <div class="submission-time">@form.SubmissionDate.ToString("hh:mm tt")</div>
+                                </td>
+                                
+                                <td class="status-cell">
+                                    <span class="status-badge status-@form.Status.ToLower()">
+                                        @switch(form.Status)
+                                        {
+                                            case "Pending":
+                                                <i class="fas fa-clock"></i>
+                                                break;
+                                            case "Approved":
+                                                <i class="fas fa-check-circle"></i>
+                                                break;
+                                            case "Rejected":
+                                                <i class="fas fa-times-circle"></i>
+                                                break;
+                                        }
+                                        @form.Status
+                                    </span>
+                                </td>
+                                
+                                <td class="comment-cell">
+                                    @if (!string.IsNullOrWhiteSpace(form.HRComment))
+                                    {
+                                        <div class="comment-item hr-comment" title="HR Comment: @form.HRComment">
+                                            <i class="fas fa-comment-dots"></i>
+                                            <span>@(form.HRComment.Length > 20 ? form.HRComment[..20] + "..." : form.HRComment)</span>
+                                        </div>
+                                    }
+                                    else if (!string.IsNullOrWhiteSpace(form.Comment))
+                                    {
+                                        <div class="comment-item employee-comment" title="Employee Comment: @form.Comment">
+                                            <i class="fas fa-user-edit"></i>
+                                            <span>@(form.Comment.Length > 20 ? form.Comment[..20] + "..." : form.Comment)</span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="no-comment">—</span>
+                                    }
+                                </td>
+                                
+                                <td class="actions-cell">
+                                    <div class="action-buttons">
+                                        <a asp-action="ViewForm" asp-controller="HR" asp-route-formId="@form.FormId" 
+                                           class="action-btn view-btn" data-bs-toggle="tooltip" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                            View
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                
+                @if (!Model.Any())
+                {
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <div class="empty-title">No Form Submissions</div>
+                        <div class="empty-description">There are no form submissions to display at the moment.</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --shadow-sm: 0 0.8px 1.6px 0 rgb(0 0 0 / 0.05); /* Reduced from 1px 2px (80%) */
+            --shadow: 0 0.8px 2.4px 0 rgb(0 0 0 / 0.1), 0 0.8px 1.6px -0.8px rgb(0 0 0 / 0.1); /* Reduced from 1px 3px and 1px 2px (80%) */
+            --shadow-lg: 0 8px 12px -2.4px rgb(0 0 0 / 0.1), 0 3.2px 4.8px -3.2px rgb(0 0 0 / 0.1); /* Reduced from 10px 15px and 4px 6px (80%) */
+            --radius: 6.4px; /* Reduced from 8px (80%) */
+            --radius-lg: 9.6px; /* Reduced from 12px (80%) */
+        }
+
+        /* Base Styles */
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 11.2px; /* Reduced from 14px (80%) */
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .dashboard-container {
+            max-width: 1120px; /* Reduced from 1400px (80%) */
+            margin: 0 auto;
+            padding: 19.2px; /* Reduced from 24px (80%) */
+        }
+
+        /* Header Section */
+        .page-header {
+            margin-bottom: 25.6px; /* Reduced from 32px (80%) */
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 19.2px; /* Reduced from 24px (80%) */
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12.8px; /* Reduced from 16px (80%) */
+        }
+
+        .page-icon {
+            width: 38.4px; /* Reduced from 48px (80%) */
+            height: 38.4px; /* Reduced from 48px (80%) */
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px; /* Reduced from 20px (80%) */
+            box-shadow: var(--shadow);
+        }
+
+        .page-title {
+            font-size: 22.4px; /* Reduced from 28px (80%) */
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+            letter-spacing: -0.025em;
+        }
+
+        .page-subtitle {
+            font-size: 12.8px; /* Reduced from 16px (80%) */
+            color: var(--text-secondary);
+            margin: 3.2px 0 0 0; /* Reduced from 4px (80%) */
+        }
+
+        .count-highlight {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .notification-button {
+            position: relative;
+            width: 32px; /* Reduced from 40px (80%) */
+            height: 32px; /* Reduced from 40px (80%) */
+            background: var(--surface-color);
+            border: 0.8px solid var(--border-color); /* Reduced from 1px (80%) */
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .notification-button:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-0.8px); /* Reduced from -1px (80%) */
+            box-shadow: var(--shadow);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -4.8px; /* Reduced from -6px (80%) */
+            right: -4.8px; /* Reduced from -6px (80%) */
+            background: var(--danger-color);
+            color: white;
+            font-size: 8.8px; /* Reduced from 11px (80%) */
+            font-weight: 600;
+            width: 14.4px; /* Reduced from 18px (80%) */
+            height: 14.4px; /* Reduced from 18px (80%) */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.6px solid var(--surface-color); /* Reduced from 2px (80%) */
+        }
+
+        /* Statistics Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Reduced from 250px (80%) */
+            gap: 16px; /* Reduced from 20px (80%) */
+            margin-bottom: 25.6px; /* Reduced from 32px (80%) */
+        }
+
+        .stat-card {
+            background: var(--surface-color);
+            border: 0.8px solid var(--border-color); /* Reduced from 1px (80%) */
+            border-radius: var(--radius-lg);
+            padding: 19.2px; /* Reduced from 24px (80%) */
+            display: flex;
+            align-items: center;
+            gap: 12.8px; /* Reduced from 16px (80%) */
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-1.6px); /* Reduced from -2px (80%) */
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon-wrapper {
+            width: 38.4px; /* Reduced from 48px (80%) */
+            height: 38.4px; /* Reduced from 48px (80%) */
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px; /* Reduced from 20px (80%) */
+        }
+
+        .stat-total .stat-icon-wrapper {
+            background: #eff6ff;
+            color: var(--primary-color);
+        }
+
+        .stat-pending .stat-icon-wrapper {
+            background: #fef3c7;
+            color: var(--warning-color);
+        }
+
+        .stat-approved .stat-icon-wrapper {
+            background: #d1fae5;
+            color: var(--success-color);
+        }
+
+        .stat-rejected .stat-icon-wrapper {
+            background: #fee2e2;
+            color: var(--danger-color);
+        }
+
+        .stat-number {
+            font-size: 25.6px; /* Reduced from 32px (80%) */
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 11.2px; /* Reduced from 14px (80%) */
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--surface-color);
+            border: 0.8px solid var(--border-color); /* Reduced from 1px (80%) */
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 19.2px 25.6px; /* Reduced from 24px 32px (80%) */
+            border-bottom: 0.8px solid var(--border-color); /* Reduced from 1px (80%) */
+            background: #f8fafc;
+        }
+
+        .card-title {
+            font-size: 16px; /* Reduced from 20px (80%) */
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 9.6px; /* Reduced from 12px (80%) */
+        }
+
+        /* Filters Section */
+        .filters-section {
+            padding: 19.2px 25.6px; /* Reduced from 24px 32px (80%) */
+            border-bottom: 0.8px solid var(--border-color); /* Reduced from 1px (80%) */
+            display: flex;
+            gap: 19.2px; /* Reduced from 24px (80%) */
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6.4px; /* Reduced from 8px (80%) */
+            min-width: 160px; /* Reduced from 200px (80%) */
+        }
+
+        .search-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6.4px; /* Reduced from 8px (80%) */
+            min-width: 240px; /* Reduced from 300px (80%) */
+        }
+
+        .filter-label {
+            font-size: 11.2px; /* Reduced from 14px (80%) */
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6.4px; /* Reduced from 8px (80%) */
+        }
+
+        .filter-select {
+            padding: 8px 11.2px; /* Reduced from 10px 14px (80%) */
+            border: 0.8px solid var(--border-color); /* Reduced from 1px (80%) */
+            border-radius: var(--radius);
+            background: var(--surface-color);
+            font-size: 11.2px; /* Reduced from 14px (80%) */
+            color: var(--text-primary);
+            transition: border-color 0.2s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2.4px rgb(37 99 235 / 0.1); /* Reduced from 3px (80%) */
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 11.2px; /* Reduced from 14px (80%) */
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 11.2px; /* Reduced from 14px (80%) */
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 8px 11.2px 8px 32px; /* Reduced from 10px 14px 10px 40px (80%) */
+            border: 0.8px solid var(--border-color); /* Reduced from 1px (80%) */
+            border-radius: var(--radius);
+            background: var(--surface-color);
+            font-size: 11.2px; /* Reduced from 14px (80%) */
+            color: var(--text-primary);
+            transition: border-color 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2.4px rgb(37 99 235 / 0.1); /* Reduced from 3px (80%) */
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Table */
+        .table-container {
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .submissions-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .submissions-table th {
+            background: #f8fafc;
+            padding: 12.8px 16px; /* Reduced from 16px 20px (80%) */
+            text-align: left;
+            font-size: 9.6px; /* Reduced from 12px (80%) */
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em; /* Reduced from 0.05em (80%) */
+            border-bottom: 0.8px solid var(--border-color); /* Reduced from 1px (80%) */
+            white-space: nowrap;
+        }
+
+        .submissions-table td {
+            padding: 16px; /* Reduced from 20px (80%) */
+            border-bottom: 0.8px solid var(--border-color); /* Reduced from 1px (80%) */
+            vertical-align: middle;
+        }
+
+        .table-row:hover {
+            background: #f8fafc;
+        }
+
+        .actions-column {
+            text-align: center;
+        }
+
+        /* Table Cell Styles */
+        .employee-info {
+            display: flex;
+            align-items: center;
+            gap: 9.6px; /* Reduced from 12px (80%) */
+            min-width: 160px; /* Reduced from 200px (80%) */
+        }
+
+        .employee-avatar {
+            width: 32px; /* Reduced from 40px (80%) */
+            height: 32px; /* Reduced from 40px (80%) */
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 12.8px; /* Reduced from 16px (80%) */
+        }
+
+        .employee-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 11.2px; /* Reduced from 14px (80%) */
+        }
+
+        .employee-code {
+            font-size: 9.6px; /* Reduced from 12px (80%) */
+            color: var(--text-muted);
+        }
+
+        .branch-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 11.2px; /* Reduced from 14px (80%) */
+        }
+
+        .branch-district {
+            font-size: 9.6px; /* Reduced from 12px (80%) */
+            color: var(--text-muted);
+        }
+
+        .form-id {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-weight: 600;
+            color: var(--primary-color);
+            background: #eff6ff;
+            padding: 3.2px 6.4px; /* Reduced from 4px 8px (80%) */
+            border-radius: 3.2px; /* Reduced from 4px (80%) */
+            font-size: 10.4px; /* Reduced from 13px (80%) */
+        }
+
+        .submission-date {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 11.2px; /* Reduced from 14px (80%) */
+        }
+
+        .submission-time {
+            font-size: 9.6px; /* Reduced from 12px (80%) */
+            color: var(--text-muted);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4.8px; /* Reduced from 6px (80%) */
+            padding: 4.8px 9.6px; /* Reduced from 6px 12px (80%) */
+            border-radius: 16px; /* Reduced from 20px (80%) */
+            font-size: 9.6px; /* Reduced from 12px (80%) */
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Comments */
+        .comment-item {
+            display: flex;
+            align-items: center;
+            gap: 6.4px; /* Reduced from 8px (80%) */
+            font-size: 10.4px; /* Reduced from 13px (80%) */
+            max-width: 160px; /* Reduced from 200px (80%) */
+        }
+
+        .hr-comment {
+            color: var(--primary-color);
+        }
+
+        .employee-comment {
+            color: var(--text-secondary);
+        }
+
+        .no-comment {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 6.4px; /* Reduced from 8px (80%) */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4.8px; /* Reduced from 6px (80%) */
+            padding: 6.4px 12.8px; /* Reduced from 8px 16px (80%) */
+            border-radius: var(--radius);
+            font-size: 10.4px; /* Reduced from 13px (80%) */
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 0.8px solid transparent; /* Reduced from 1px (80%) */
+        }
+
+        .view-btn {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: var(--primary-dark);
+            color: white;
+            transform: translateY(-0.8px); /* Reduced from -1px (80%) */
+            box-shadow: var(--shadow);
+        }
+
+        .edit-btn {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #b45309;
+            color: white;
+            transform: translateY(-0.8px); /* Reduced from -1px (80%) */
+            box-shadow: var(--shadow);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 64px 32px; /* Reduced from 80px 40px (80%) */
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 38.4px; /* Reduced from 48px (80%) */
+            margin-bottom: 12.8px; /* Reduced from 16px (80%) */
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 14.4px; /* Reduced from 18px (80%) */
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6.4px; /* Reduced from 8px (80%) */
+        }
+
+        .empty-description {
+            font-size: 11.2px; /* Reduced from 14px (80%) */
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 1024px) {
+            .dashboard-container {
+                padding: 12.8px; /* Reduced from 16px (80%) */
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .card-header,
+            .filters-section {
+                padding: 16px 19.2px; /* Reduced from 20px 24px (80%) */
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12.8px; /* Reduced from 16px (80%) */
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-section {
+                flex-direction: column;
+                gap: 12.8px; /* Reduced from 16px (80%) */
+                align-items: stretch;
+            }
+            
+            .filter-group,
+            .search-group {
+                min-width: auto;
+            }
+            
+            .submissions-table th,
+            .submissions-table td {
+                padding: 9.6px 12.8px; /* Reduced from 12px 16px (80%) */
+            }
+            
+            .card-header,
+            .filters-section {
+                padding: 12.8px 16px; /* Reduced from 16px 20px (80%) */
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .dashboard-container {
+                padding: 10.24px; /* Further reduced for better mobile fit */
+            }
+
+            .page-title {
+                font-size: 19.2px; /* Reduced from 24px (80%) */
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 3.2px; /* Reduced from 4px (80%) */
+            }
+            
+            .action-btn {
+                font-size: 9.6px; /* Reduced from 12px (80%) */
+                padding: 4.8px 9.6px; /* Reduced from 6px 12px (80%) */
+            }
+
+            .page-subtitle,
+            .filter-label,
+            .filter-select,
+            .search-input,
+            .employee-name,
+            .branch-name,
+            .submission-date,
+            .status-badge,
+            .comment-item,
+            .form-id {
+                font-size: 8.96px; /* Reduced from 11.2px for better mobile fit */
+            }
+
+            .employee-code,
+            .branch-district,
+            .submission-time {
+                font-size: 7.68px; /* Reduced from 9.6px for better mobile fit */
+            }
+
+            .employee-info {
+                min-width: 128px; /* Reduced from 160px for better mobile fit */
+            }
+
+            .employee-avatar {
+                width: 25.6px; /* Reduced from 32px for better mobile fit */
+                height: 25.6px; /* Reduced from 32px for better mobile fit */
+                font-size: 10.24px; /* Reduced from 12.8px for better mobile fit */
+            }
+
+            .empty-state {
+                padding: 51.2px 25.6px; /* Reduced from 64px 32px for better mobile fit */
+            }
+
+            .empty-icon {
+                font-size: 30.72px; /* Reduced from 38.4px for better mobile fit */
+            }
+
+            .empty-title {
+                font-size: 11.52px; /* Reduced from 14.4px for better mobile fit */
+            }
+
+            .empty-description {
+                font-size: 8.96px; /* Reduced from 11.2px for better mobile fit */
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .dashboard-container {
+                padding: 8.192px; /* Further reduced for very small screens */
+            }
+
+            .page-title {
+                font-size: 15.36px; /* Further reduced for very small screens */
+            }
+
+            .page-subtitle,
+            .filter-label,
+            .filter-select,
+            .search-input,
+            .employee-name,
+            .branch-name,
+            .submission-date,
+            .status-badge,
+            .comment-item,
+            .form-id,
+            .action-btn,
+            .stat-label,
+            .empty-description {
+                font-size: 7.168px; /* Further reduced for very small screens */
+            }
+
+            .employee-code,
+            .branch-district,
+            .submission-time {
+                font-size: 6.144px; /* Further reduced for very small screens */
+            }
+
+            .stat-number {
+                font-size: 20.48px; /* Further reduced for very small screens */
+            }
+
+            .card-title {
+                font-size: 12.8px; /* Further reduced for very small screens */
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(function() {
+            // Initialize Bootstrap tooltips
+            $('[data-bs-toggle="tooltip"]').tooltip();
+
+            // Enhanced filter functionality
+            function filterTable() {
+                const statusFilter = $('#statusFilter').val().toLowerCase();
+                const searchTerm = $('#searchInput').val().toLowerCase();
+                
+                $('.table-row').each(function() {
+                    const $row = $(this);
+                    const statusText = $row.find('.status-badge').text().toLowerCase().trim();
+                    const rowText = $row.text().toLowerCase();
+                    
+                    const statusMatch = !statusFilter || statusText.includes(statusFilter);
+                    const searchMatch = !searchTerm || rowText.includes(searchTerm);
+                    
+                    $row.toggle(statusMatch && searchMatch);
+                });
+                
+                // Show/hide empty state
+                const visibleRows = $('.table-row:visible').length;
+                $('.empty-state').toggle(visibleRows === 0 && ($('#statusFilter').val() || $('#searchInput').val()));
+            }
+
+            // Bind filter events
+            $('#statusFilter, #searchInput').on('change keyup input', filterTable);
+            
+            // Add smooth scrolling for better UX
+            $('a[href^="#"]').on('click', function(e) {
+                e.preventDefault();
+                const target = $(this.getAttribute('href'));
+                if (target.length) {
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - 80 /* Reduced from 100px (80%) */
+                    }, 500);
+                }
+            });
+        });
+    </script>
+}

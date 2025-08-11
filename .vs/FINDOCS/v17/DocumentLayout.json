@@ -1,0 +1,790 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\build-folder\\building\\FINDOCS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\hr\\viewform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\hr\\viewform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\hr\\notifications.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\hr\\notifications.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\hr\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\hr\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\branch\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\branch\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\branch\\notifications.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\branch\\notifications.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\branch\\editform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\branch\\editform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\branch\\viewformdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\branch\\viewformdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\branch\\viewformstatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\branch\\viewformstatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\branch\\submitform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\branch\\submitform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\admin\\auditlogs.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\admin\\auditlogs.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\admin\\addhruser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\admin\\addhruser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\admin\\addbranch.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\admin\\addbranch.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\viewmodels\\hruserviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:viewmodels\\hruserviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\viewmodels\\hrdashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:viewmodels\\hrdashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\viewmodels\\branchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:viewmodels\\branchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\models\\branch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:models\\branch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\models\\hruser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:models\\hruser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\services\\iauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:services\\iauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\services\\employeesuggestionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:services\\employeesuggestionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\admin\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\admin\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\admin\\viewformdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\admin\\viewformdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\controllers\\branchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:controllers\\branchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\controllers\\hrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:controllers\\hrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\viewmodels\\notificationviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:viewmodels\\notificationviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\models\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:models\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\services\\fileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:services\\fileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\services\\ifileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:services\\ifileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\services\\filecleanupservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:services\\filecleanupservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\viewmodels\\formfileviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:viewmodels\\formfileviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\findocs.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:findocs.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\viewmodels\\formsubmissionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:viewmodels\\formsubmissionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\viewmodels\\auditlogviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:viewmodels\\auditlogviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\models\\auditlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:models\\auditlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\models\\formsubmission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:models\\formsubmission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\models\\formfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:models\\formfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\viewmodels\\resetpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:viewmodels\\resetpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|d:\\build-folder\\building\\findocs\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6587B7D-E6BE-4D51-9080-67247D7AA5FE}|FINDOCS.csproj|solutionrelative:views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ViewForm.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\HR\\ViewForm.cshtml",
+              "RelativeDocumentMoniker": "Views\\HR\\ViewForm.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\HR\\ViewForm.cshtml",
+              "RelativeToolTip": "Views\\HR\\ViewForm.cshtml",
+              "ViewState": "AQIAAKsBAAAAAAAAAAAUwKwBAAANAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-23T05:31:46.925Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-07-24T03:34:20.441Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAK0AAAAAAAAAAAAUwM4AAAARAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-24T04:42:55.062Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AQIAAC8AAAAAAAAAAAAgwGsAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T09:12:23.279Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AQIAADkAAAAAAAAAAAAAwNkBAAAwAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T05:34:15.863Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Notifications.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\HR\\Notifications.cshtml",
+              "RelativeDocumentMoniker": "Views\\HR\\Notifications.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\HR\\Notifications.cshtml",
+              "RelativeToolTip": "Views\\HR\\Notifications.cshtml",
+              "ViewState": "AQIAAM8AAAAAAAAAAAAUwNoAAAApAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-30T04:44:57.246Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\HR\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\HR\\Index.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\HR\\Index.cshtml",
+              "RelativeToolTip": "Views\\HR\\Index.cshtml",
+              "ViewState": "AQIAAOQCAAAAAAAAAAAUwO8CAAAlAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-23T05:31:14.022Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml",
+              "ViewState": "AQIAAEEAAAAAAAAAAAAUwFAAAAAzAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-30T10:25:11.467Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Branch\\Dashboard.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Branch\\Dashboard.cshtml",
+              "ViewState": "AQIAAMMAAAAAAAAAAAAUwAABAAAfAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-24T03:38:20.497Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Notifications.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\Notifications.cshtml",
+              "RelativeDocumentMoniker": "Views\\Branch\\Notifications.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\Notifications.cshtml",
+              "RelativeToolTip": "Views\\Branch\\Notifications.cshtml",
+              "ViewState": "AQIAAOEAAAAAAAAAAAAUwO0AAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-30T04:44:33.232Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "EditForm.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\EditForm.cshtml",
+              "RelativeDocumentMoniker": "Views\\Branch\\EditForm.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\EditForm.cshtml",
+              "RelativeToolTip": "Views\\Branch\\EditForm.cshtml",
+              "ViewState": "AQIAACcAAAAAAAAAAAAAAMcAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-30T04:44:08.532Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ViewFormDetails.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\ViewFormDetails.cshtml",
+              "RelativeDocumentMoniker": "Views\\Branch\\ViewFormDetails.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\ViewFormDetails.cshtml",
+              "RelativeToolTip": "Views\\Branch\\ViewFormDetails.cshtml",
+              "ViewState": "AQIAAIoBAAAAAAAAAAAUwJcBAAAdAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-24T03:37:30.879Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ViewFormStatus.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\ViewFormStatus.cshtml",
+              "RelativeDocumentMoniker": "Views\\Branch\\ViewFormStatus.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\ViewFormStatus.cshtml",
+              "RelativeToolTip": "Views\\Branch\\ViewFormStatus.cshtml",
+              "ViewState": "AQIAAAwBAAAAAAAAAAAUwBQBAAA9AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-24T03:36:45.315Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "SubmitForm.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\SubmitForm.cshtml",
+              "RelativeDocumentMoniker": "Views\\Branch\\SubmitForm.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Branch\\SubmitForm.cshtml",
+              "RelativeToolTip": "Views\\Branch\\SubmitForm.cshtml",
+              "ViewState": "AQIAAOMAAAAAAAAAAAAUwOsAAAAdAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-23T07:01:41.986Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AuditLogs.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\AuditLogs.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\AuditLogs.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\AuditLogs.cshtml",
+              "RelativeToolTip": "Views\\Admin\\AuditLogs.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAGQAAAAnAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-29T06:26:42.423Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Dashboard.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Dashboard.cshtml",
+              "ViewState": "AQIAAKwAAAAAAAAAAAAmwMkAAAAWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-23T07:10:56.099Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AQIAANYAAAAAAAAAAAAmwOkAAAAmAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T06:04:21.772Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "SeedData.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Data\\SeedData.cs",
+              "RelativeDocumentMoniker": "Data\\SeedData.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Data\\SeedData.cs",
+              "RelativeToolTip": "Data\\SeedData.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAEQAAAA6AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T05:25:30.822Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AddHRUser.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\AddHRUser.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\AddHRUser.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\AddHRUser.cshtml",
+              "RelativeToolTip": "Views\\Admin\\AddHRUser.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA8AAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-23T07:11:56.995Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "BranchViewModel.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\BranchViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\BranchViewModel.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\BranchViewModel.cs",
+              "RelativeToolTip": "ViewModels\\BranchViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABAAAABQAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:50:54.25Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Branch.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Models\\Branch.cs",
+              "RelativeDocumentMoniker": "Models\\Branch.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Models\\Branch.cs",
+              "RelativeToolTip": "Models\\Branch.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAwAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T10:09:41.179Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "HRDashboardViewModel.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\HRDashboardViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\HRDashboardViewModel.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\HRDashboardViewModel.cs",
+              "RelativeToolTip": "ViewModels\\HRDashboardViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T07:20:15.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AddBranch.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\AddBranch.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\AddBranch.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\AddBranch.cshtml",
+              "RelativeToolTip": "Views\\Admin\\AddBranch.cshtml",
+              "ViewState": "AQIAAIcCAAAAAAAAAAAmwKgCAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-23T05:35:04.435Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "HRUserViewModel.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\HRUserViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\HRUserViewModel.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\HRUserViewModel.cs",
+              "RelativeToolTip": "ViewModels\\HRUserViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAABQAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T07:20:55.446Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "HRUser.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Models\\HRUser.cs",
+              "RelativeDocumentMoniker": "Models\\HRUser.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Models\\HRUser.cs",
+              "RelativeToolTip": "Models\\HRUser.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T06:12:56.383Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AQIAAA4AAAAAAAAAAAAAAEEAAAAlAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T05:26:06.866Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "Services\\AuthService.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Services\\AuthService.cs",
+              "RelativeToolTip": "Services\\AuthService.cs",
+              "ViewState": "AQIAAEoAAAAAAAAAAAAqwFsAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T05:26:52.005Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "IAuthService.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Services\\IAuthService.cs",
+              "RelativeDocumentMoniker": "Services\\IAuthService.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Services\\IAuthService.cs",
+              "RelativeToolTip": "Services\\IAuthService.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAYAAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T11:45:38.72Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "EmployeeSuggestionService.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Services\\EmployeeSuggestionService.cs",
+              "RelativeDocumentMoniker": "Services\\EmployeeSuggestionService.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Services\\EmployeeSuggestionService.cs",
+              "RelativeToolTip": "Services\\EmployeeSuggestionService.cs",
+              "ViewState": "AQIAAC8AAAAAAAAAAAAmwDsAAAAsAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T07:02:57.894Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "BranchController.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Controllers\\BranchController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BranchController.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Controllers\\BranchController.cs",
+              "RelativeToolTip": "Controllers\\BranchController.cs",
+              "ViewState": "AQIAAKsCAAAAAAAAAAAmwLUCAAApAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T05:28:00.83Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ResetPassword.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\ResetPassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ResetPassword.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\ResetPassword.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ResetPassword.cshtml",
+              "ViewState": "AQIAAAoCAAAAAAAAAAAmwFACAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-23T07:12:22.928Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "ViewFormDetails.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\ViewFormDetails.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ViewFormDetails.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\Admin\\ViewFormDetails.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ViewFormDetails.cshtml",
+              "ViewState": "AQIAAMkCAAAAAAAAAAAmwIoDAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-29T07:15:30.156Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "NotificationViewModel.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\NotificationViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\NotificationViewModel.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\NotificationViewModel.cs",
+              "RelativeToolTip": "ViewModels\\NotificationViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-30T04:45:43.677Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Notification.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Models\\Notification.cs",
+              "RelativeDocumentMoniker": "Models\\Notification.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Models\\Notification.cs",
+              "RelativeToolTip": "Models\\Notification.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-30T04:45:22Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "HRController.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Controllers\\HRController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HRController.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Controllers\\HRController.cs",
+              "RelativeToolTip": "Controllers\\HRController.cs",
+              "ViewState": "AQIAAHcBAAAAAAAAAAAAAHcBAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T05:29:02.713Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "FileCleanupService.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Services\\FileCleanupService.cs",
+              "RelativeDocumentMoniker": "Services\\FileCleanupService.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Services\\FileCleanupService.cs",
+              "RelativeToolTip": "Services\\FileCleanupService.cs",
+              "ViewState": "AQIAAB4AAAAAAAAAAAAmwCYAAAA3AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T05:33:00.27Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "FormFileViewModel.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\FormFileViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\FormFileViewModel.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\FormFileViewModel.cs",
+              "RelativeToolTip": "ViewModels\\FormFileViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAYAAAAoAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T11:23:04.193Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "FileService.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Services\\FileService.cs",
+              "RelativeDocumentMoniker": "Services\\FileService.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Services\\FileService.cs",
+              "RelativeToolTip": "Services\\FileService.cs",
+              "ViewState": "AQIAABkAAAAAAAAAAAAmwDoAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T05:27:08.76Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "IFileService.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Services\\IFileService.cs",
+              "RelativeDocumentMoniker": "Services\\IFileService.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Services\\IFileService.cs",
+              "RelativeToolTip": "Services\\IFileService.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-30T05:54:12.504Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "FINDOCS.csproj",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\FINDOCS.csproj",
+              "RelativeDocumentMoniker": "FINDOCS.csproj",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\FINDOCS.csproj",
+              "RelativeToolTip": "FINDOCS.csproj",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABQAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-07-21T04:58:49.29Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "FormSubmissionViewModel.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\FormSubmissionViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\FormSubmissionViewModel.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\FormSubmissionViewModel.cs",
+              "RelativeToolTip": "ViewModels\\FormSubmissionViewModel.cs",
+              "ViewState": "AQIAAAkAAAAAAAAAAAAQwBQAAAAyAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T05:58:21.574Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "AuditLog.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Models\\AuditLog.cs",
+              "RelativeDocumentMoniker": "Models\\AuditLog.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Models\\AuditLog.cs",
+              "RelativeToolTip": "Models\\AuditLog.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-29T06:11:35.748Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "AuditLogViewModel.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\AuditLogViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\AuditLogViewModel.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\AuditLogViewModel.cs",
+              "RelativeToolTip": "ViewModels\\AuditLogViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAArAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-29T06:24:22.465Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "FormSubmission.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Models\\FormSubmission.cs",
+              "RelativeDocumentMoniker": "Models\\FormSubmission.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Models\\FormSubmission.cs",
+              "RelativeToolTip": "Models\\FormSubmission.cs",
+              "ViewState": "AQIAAAkAAAAAAAAAAAA/wCAAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T06:03:59.106Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "FormFile.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Models\\FormFile.cs",
+              "RelativeDocumentMoniker": "Models\\FormFile.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Models\\FormFile.cs",
+              "RelativeToolTip": "Models\\FormFile.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T05:27:30.868Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "ResetPasswordViewModel.cs",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\ResetPasswordViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\ResetPasswordViewModel.cs",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\ViewModels\\ResetPasswordViewModel.cs",
+              "RelativeToolTip": "ViewModels\\ResetPasswordViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABAAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T07:09:37.395Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "D:\\build-folder\\building\\FINDOCS\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
+              "ToolTip": "D:\\build-folder\\building\\FINDOCS\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Views\\_ViewImports.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAQAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-23T07:17:32.251Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

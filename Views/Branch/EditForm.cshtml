@@ -1,0 +1,200 @@
+﻿@using HRM.ViewModels
+@model FormSubmissionViewModel
+@{
+    ViewData["Title"] = "Edit Form";
+    Layout = "_Layout";
+}
+<div class="min-h-screen bg-gray-100 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+        <div class="bg-white shadow-2xl rounded-lg overflow-hidden">
+            <div class="px-6 py-8 sm:px-10">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Edit Form</h2>
+
+                <form id="editForm" asp-action="EditForm" method="post" enctype="multipart/form-data" class="space-y-6">
+                    @Html.AntiForgeryToken()
+                    <input asp-for="FormId" type="hidden" />
+
+                    <div>
+                        <label asp-for="EmployeeCode" class="block text-sm font-medium text-gray-700">Employee Code</label>
+                        <input asp-for="EmployeeCode" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" required />
+                        <span asp-validation-for="EmployeeCode" class="text-red-600 text-sm"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="EmployeeName" class="block text-sm font-medium text-gray-700">Employee Name</label>
+                        <input asp-for="EmployeeName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" required />
+                        <span asp-validation-for="EmployeeName" class="text-red-600 text-sm"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="HREmployeeCode" class="block text-sm font-medium text-gray-700">HR Employee</label>
+                        <select asp-for="HREmployeeCode" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" required>
+                            <option value="">Select HR Employee</option>
+                            @foreach (var hr in ViewBag.HRUsers)
+                            {
+                                <option value="@hr.EmployeeCode" selected="@(hr.EmployeeCode == Model.HREmployeeCode ? "selected" : null)">@hr.EmployeeCode - @hr.EmployeeName</option>
+                            }
+                        </select>
+                        <span asp-validation-for="HREmployeeCode" class="text-red-600 text-sm"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="Comment" class="block text-sm font-medium text-gray-700">Comment</label>
+                        <textarea asp-for="Comment" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" rows="4"></textarea>
+                        <span asp-validation-for="Comment" class="text-red-600 text-sm"></span>
+                    </div>
+
+                    @if (Model.Files != null && Model.Files.Any())
+                    {
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Existing Files</label>
+                            <div class="mt-1 overflow-x-auto">
+                                <table class="w-full table-auto border-separate border-spacing-0">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">File Name</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">File Size</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Uploaded At</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Delete</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        @foreach (var file in Model.Files)
+                                        {
+                                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900">@file.FileName</td>
+                                                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900">@(file.FileSize / 1024) KB</td>
+                                                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900">@file.UploadedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                                                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
+                                                    <input type="checkbox" name="filesToDelete" value="@file.FileId" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Upload New Files (Max 5 total, 10MB, Supported formats: PDF, DOCX, JPG, PNG, DOC, TXT, XLSX, XLS)</label>
+                        <input type="file" name="files" multiple class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" accept=".pdf,.docx,.jpg,.jpeg,.png,.doc,.txt,.xlsx,.xls" />
+                    </div>
+
+                    <!-- Hidden fields for Branch data -->
+                    <input asp-for="BranchName" type="hidden" />
+                    <input asp-for="BranchDistrict" type="hidden" />
+                    <input asp-for="BranchLocation" type="hidden" />
+                    <input asp-for="Status" type="hidden" />
+                    <input asp-for="SubmissionDate" type="hidden" />
+                    <input asp-for="HRComment" type="hidden" />
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="rounded-md bg-red-50 p-4">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div class="ml-3">
+                                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                    {
+                                        <p class="text-sm text-red-600">@error.ErrorMessage</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div id="formError" class="hidden rounded-md bg-red-50 p-4">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <p id="formErrorMessage" class="text-sm text-red-600"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button type="submit" id="submitButton" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50">
+                            <span id="submitText">Save Changes</span>
+                            <svg id="loadingSpinner" class="hidden animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                        <a href="@Url.Action("ViewFormStatus", "Branch")" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/additional-methods.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#EmployeeCode').on('input', function () {
+                var query = $(this).val();
+                if (query.length > 2) {
+                    $.ajax({
+                        url: '/Admin/GetSuggestions',
+                        type: 'GET',
+                        data: { query: query, userType: 'Employee' },
+                        success: function (data) {
+                            console.log('Suggestions:', data);
+                            // Add suggestion logic if needed
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching suggestions:', error);
+                        }
+                    });
+                }
+            });
+
+            $('#editForm').validate({
+                rules: {
+                    EmployeeCode: { required: true },
+                    EmployeeName: { required: true },
+                    HREmployeeCode: { required: true },
+                    files: {
+                        accept: "pdf,docx,jpg,jpeg,png,doc,txt,xlsx,xls"
+                    }
+                },
+                messages: {
+                    EmployeeCode: "Please enter a valid employee code.",
+                    EmployeeName: "Please enter the employee name.",
+                    HREmployeeCode: "Please select an HR employee.",
+                    files: "Please upload only PDF, DOCX, JPG, JPEG, PNG, DOC, TXT, XLSX, or XLS files."
+                },
+                errorElement: 'span',
+                errorPlacement: function (error, element) {
+                    error.addClass('text-red-600 text-sm mt-1');
+                    error.insertAfter(element);
+                },
+                submitHandler: function (form) {
+                    // Disable submit button and show loading spinner
+                    $('#submitButton').prop('disabled', true);
+                    $('#submitText').addClass('hidden');
+                    $('#loadingSpinner').removeClass('hidden');
+                    $('#formError').addClass('hidden');
+
+                    // Submit the form
+                    form.submit();
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,12 @@
+﻿@model dynamic
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+<h2>Admin Dashboard</h2>
+<div class="card">
+    <div class="card-body">
+        <p>Welcome, Admin!</p>
+        <a asp-action="CreateHR" class="btn btn-primary">Create HR User</a>
+        <a asp-action="ResetPassword" class="btn btn-primary">Reset Password</a>
+    </div>
+</div>

@@ -1,0 +1,863 @@
+﻿@using HRM.ViewModels
+@model List<NotificationViewModel>
+@{
+    ViewData["Title"] = "Notifications";
+    Layout = "_Layout";
+}
+
+<div class="dashboard-container">
+    <!-- Loader -->
+    <div class="loader-wrapper" style="display: none;">
+        <div class="loader-container">
+            <div class="loader-animation">
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+            </div>
+            <div class="loader-text">Processing...</div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" style="display: none;">
+        <div class="toast-message">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="toast-text"></span>
+        </div>
+    </div>
+
+    <!-- Debug Panel (Hidden by Default) -->
+    <div class="debug-panel" style="display: none;">
+        <h3>Debug Information</h3>
+        <p><strong>Request URL:</strong> <span id="debug-url"></span></p>
+        <p><strong>Status Code:</strong> <span id="debug-status"></span></p>
+        <p><strong>Response:</strong> <span id="debug-response"></span></p>
+        <p><strong>Error:</strong> <span id="debug-error"></span></p>
+        <p><strong>CSRF Token:</strong> <span id="debug-token"></span></p>
+        <p><strong>Token Input Exists:</strong> <span id="debug-token-exists"></span></p>
+    </div>
+
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="page-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="page-info">
+                    <h1 class="page-title">Notifications</h1>
+                    <p class="page-subtitle">Managing <span class="total-count">@Model.Count</span> notifications for @(ViewBag.CurrentBranchUser?.BranchName ?? "Branch User")</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a asp-controller="Branch" asp-action="Dashboard" class="action-btn back-btn" data-bs-toggle="tooltip" title="Back to Dashboard">
+                    <i class="fas fa-arrow-left"></i>
+                    Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Card -->
+    <div class="content-card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-list-ul"></i>
+                Recent Notifications
+            </h2>
+            <span class="unread-count">@Model.Count(n => !n.IsRead) Unread</span>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <div class="table-wrapper">
+                @if (Model.Any())
+                {
+                    <table class="notifications-table">
+                        <thead>
+                            <tr>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th class="actions-column">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var notification in Model.OrderByDescending(n => n.CreatedAt))
+                            {
+                                <tr class="table-row" data-id="@notification.NotificationId">
+                                    <td class="message-cell">
+                                        <div class="notification-message">
+                                            <i class="fas @(notification.IsRead ? "fa-bell text-muted" : "fa-bell text-warning")"></i>
+                                            <span>@(notification.Message.Length > 80 ? notification.Message.Substring(0, 80) + "..." : notification.Message)</span>
+                                        </div>
+                                    </td>
+                                    <td class="date-cell">
+                                        <div class="notification-date">@notification.CreatedAt.ToString("MMM dd, yyyy")</div>
+                                        <div class="notification-time">@notification.CreatedAt.ToString("hh:mm tt")</div>
+                                    </td>
+                                    <td class="status-cell">
+                                        <span class="status-badge status-@(notification.IsRead ? "read" : "unread")">
+                                            @if (!notification.IsRead)
+                                            {
+                                                <i class="fas fa-exclamation-circle"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fas fa-check-circle"></i>
+                                            }
+                                            @(notification.IsRead ? "Read" : "Unread")
+                                        </span>
+                                    </td>
+                                    <td class="actions-cell">
+                                        @if (!notification.IsRead)
+                                        {
+                                            <button class="action-btn mark-read-btn" data-id="@notification.NotificationId" data-bs-toggle="tooltip" title="Mark as Read">
+                                                <i class="fas fa-check-circle"></i>
+                                                Mark as Read
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-bell-slash"></i>
+                        </div>
+                        <div class="empty-title">No Notifications</div>
+                        <div class="empty-description">There are no notifications to display at the moment.</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 8px 12px -2px rgb(0 0 0 / 0.1), 0 3px 5px -3px rgb(0 0 0 / 0.1); /* Reduced from 10px 15px and 4px 6px (80%) */
+            --radius: 6px; /* Reduced from 8px (80%) */
+            --radius-lg: 10px; /* Reduced from 12px (80%) */
+        }
+
+        /* Base Styles */
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 11px; /* Reduced from 14px (80%) */
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .dashboard-container {
+            max-width: 1120px; /* Reduced from 1400px (80%) */
+            margin: 0 auto;
+            padding: 19px; /* Reduced from 24px (80%) */
+        }
+
+        /* Loader Styles */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px); /* Reduced from 5px (80%) */
+        }
+
+        .loader-container {
+            text-align: center;
+        }
+
+        .loader-animation {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px; /* Reduced from 20px (80%) */
+        }
+
+        .loader-circle {
+            width: 12px; /* Reduced from 15px (80%) */
+            height: 12px; /* Reduced from 15px (80%) */
+            margin: 0 4px; /* Reduced from 5px (80%) */
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+            .loader-circle:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .loader-circle:nth-child(3) {
+                animation-delay: 0.4s;
+            }
+
+        .loader-text {
+            font-size: 0.88rem; /* Reduced from 1.1rem (80%) */
+            font-weight: 500;
+            color: var(--primary-color);
+            letter-spacing: 0.4px; /* Reduced from 0.5px (80%) */
+        }
+
+        @@keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px); /* Reduced from -15px (80%) */
+            }
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 16px; /* Reduced from 20px (80%) */
+            right: 16px; /* Reduced from 20px (80%) */
+            z-index: 10000;
+        }
+
+        .toast-message {
+            background: var(--danger-color);
+            color: white;
+            padding: 10px 16px; /* Reduced from 12px 20px (80%) */
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Original alignment */
+            font-size: 11px; /* Reduced from 14px (80%) */
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+            max-width: 320px; /* Reduced from 400px (80%) */
+        }
+
+            .toast-message i {
+                font-size: 13px; /* Reduced from 16px (80%) */
+            }
+
+        @@keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Debug Panel */
+        .debug-panel {
+            position: fixed;
+            bottom: 16px; /* Reduced from 20px (80%) */
+            left: 16px; /* Reduced from 20px (80%) */
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 13px; /* Reduced from 16px (80%) */
+            max-width: 400px; /* Reduced from 500px (80%) */
+            box-shadow: var(--shadow-lg);
+            z-index: 10000;
+        }
+
+            .debug-panel h3 {
+                margin: 0 0 8px; /* Reduced from 10px (80%) */
+                font-size: 13px; /* Reduced from 16px (80%) */
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+
+            .debug-panel p {
+                margin: 4px 0; /* Reduced from 5px (80%) */
+                font-size: 9.6px; /* Reduced from 12px (80%) */
+                color: var(--text-secondary);
+            }
+
+                .debug-panel p strong {
+                    color: var(--text-primary);
+                }
+
+        /* Header Section */
+        .page-header {
+            margin-bottom: 26px; /* Reduced from 32px (80%) */
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px; /* Original alignment */
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px; /* Original alignment */
+        }
+
+        .page-icon {
+            width: 38px; /* Reduced from 48px (80%) */
+            height: 38px; /* Reduced from 48px (80%) */
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px; /* Reduced from 20px (80%) */
+            box-shadow: var(--shadow);
+        }
+
+        .page-title {
+            font-size: 22px; /* Reduced from 28px (80%) */
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+            letter-spacing: -0.025em; /* Original alignment */
+        }
+
+        .page-subtitle {
+            font-size: 13px; /* Reduced from 16px (80%) */
+            color: var(--text-secondary);
+            margin: 4px 0 0 0; /* Original alignment */
+        }
+
+        .total-count, .unread-count {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px; /* Original alignment */
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px; /* Original alignment */
+            padding: 6px 13px; /* Reduced from 8px 16px (80%) */
+            border-radius: var(--radius);
+            font-size: 10px; /* Reduced from 13px (80%) */
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-secondary);
+        }
+
+            .action-btn:hover {
+                background: var(--primary-color);
+                color: white;
+                border-color: var(--primary-color);
+                transform: translateY(-1px);
+                box-shadow: var(--shadow);
+            }
+
+        .back-btn {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+            .back-btn:hover {
+                background: var(--primary-color);
+                color: white;
+                border-color: var(--primary-color);
+                transform: translateY(-1px);
+                box-shadow: var(--shadow);
+            }
+
+        /* Content Card */
+        .content-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 19px 26px; /* Reduced from 24px 32px (80%) */
+            border-bottom: 1px solid var(--border-color);
+            background: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; /* Original alignment */
+        }
+
+        .card-title {
+            font-size: 16px; /* Reduced from 20px (80%) */
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Original alignment */
+        }
+
+        /* Table */
+        .table-container {
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .notifications-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .notifications-table th {
+                background: #f8fafc;
+                padding: 13px 16px; /* Reduced from 16px 20px (80%) */
+                text-align: left;
+                font-size: 9.6px; /* Reduced from 12px (80%) */
+                font-weight: 600;
+                color: var(--text-secondary);
+                text-transform: uppercase;
+                letter-spacing: 0.05em; /* Original alignment */
+                border-bottom: 1px solid var(--border-color);
+                white-space: nowrap;
+            }
+
+            .notifications-table td {
+                padding: 16px; /* Reduced from 20px (80%) */
+                border-bottom: 1px solid var(--border-color);
+                vertical-align: middle;
+            }
+
+        .table-row:hover {
+            background: #f8fafc;
+        }
+
+        .actions-column {
+            text-align: center;
+        }
+
+        /* Table Cell Styles */
+        .message-cell {
+            min-width: 320px; /* Reduced from 400px (80%) */
+        }
+
+        .notification-message {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Original alignment */
+        }
+
+            .notification-message span {
+                font-weight: 500;
+                color: var(--text-primary);
+                font-size: 11px; /* Reduced from 14px (80%) */
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+        .notification-date {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 11px; /* Reduced from 14px (80%) */
+        }
+
+        .notification-time {
+            font-size: 9.6px; /* Reduced from 12px (80%) */
+            color: var(--text-muted);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px; /* Original alignment */
+            padding: 4.8px 9.6px; /* Reduced from 6px 12px (80%) */
+            border-radius: 16px; /* Reduced from 20px (80%) */
+            font-size: 9.6px; /* Reduced from 12px (80%) */
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .status-read {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-unread {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px; /* Original alignment */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px; /* Original alignment */
+            padding: 6px 13px; /* Reduced from 8px 16px (80%) */
+            border-radius: var(--radius);
+            font-size: 10px; /* Reduced from 13px (80%) */
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .mark-read-btn {
+            background: var(--primary-color);
+            color: white;
+        }
+
+            .mark-read-btn:hover {
+                background: var(--primary-dark);
+                color: white;
+                transform: translateY(-1px);
+                box-shadow: var(--shadow);
+            }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 64px 32px; /* Reduced from 80px 40px (80%) */
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 38px; /* Reduced from 48px (80%) */
+            margin-bottom: 13px; /* Reduced from 16px (80%) */
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 14px; /* Reduced from 18px (80%) */
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px; /* Reduced from 8px (80%) */
+        }
+
+        .empty-description {
+            font-size: 11px; /* Reduced from 14px (80%) */
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 1024px) {
+            .dashboard-container {
+                padding: 16px; /* Original alignment */
+            }
+
+            .card-header {
+                padding: 16px 19px; /* Reduced from 20px 24px (80%) */
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px; /* Original alignment */
+            }
+
+            .notifications-table th,
+            .notifications-table td {
+                padding: 9.6px 12px; /* Reduced from 12px 16px (80%) */
+            }
+
+            .card-header {
+                padding: 13px 16px; /* Reduced from 16px 20px (80%) */
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .dashboard-container {
+                padding: 10px; /* Adjusted for better mobile fit */
+            }
+
+            .page-title {
+                font-size: 19px; /* Reduced from 24px (80%) */
+            }
+
+            .page-subtitle {
+                font-size: 10px; /* Reduced from 13px for better mobile fit */
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 4px; /* Original alignment */
+            }
+
+            .action-btn {
+                font-size: 9.6px; /* Reduced from 12px (80%) */
+                padding: 4.8px 9.6px; /* Reduced from 6px 12px (80%) */
+            }
+
+            .toast-message {
+                max-width: 90%; /* Original alignment */
+                font-size: 10px; /* Reduced from 14px for better mobile fit */
+            }
+
+            .notification-message span,
+            .notification-date {
+                font-size: 9px; /* Reduced from 11px for better mobile fit */
+            }
+
+            .notification-time {
+                font-size: 8px; /* Reduced from 9.6px for better mobile fit */
+            }
+
+            .status-badge {
+                padding: 4px 8px; /* Reduced from 4.8px 9.6px for better mobile fit */
+                font-size: 8px; /* Reduced from 9.6px for better mobile fit */
+            }
+
+            .message-cell {
+                min-width: 240px; /* Reduced from 320px for better mobile fit */
+            }
+
+            .empty-state {
+                padding: 48px 24px; /* Reduced from 64px 32px for better mobile fit */
+            }
+
+            .empty-icon {
+                font-size: 32px; /* Reduced from 38px for better mobile fit */
+            }
+
+            .empty-title {
+                font-size: 12px; /* Reduced from 14px for better mobile fit */
+            }
+
+            .empty-description {
+                font-size: 10px; /* Reduced from 11px for better mobile fit */
+            }
+
+            .debug-panel {
+                max-width: 90%; /* Adjusted for better mobile fit */
+                bottom: 8px; /* Reduced from 16px for better mobile fit */
+                left: 8px; /* Reduced from 16px for better mobile fit */
+                font-size: 8px; /* Reduced from 9.6px for better mobile fit */
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .dashboard-container {
+                padding: 8px; /* Further reduced for very small screens */
+            }
+
+            .page-title {
+                font-size: 15px; /* Further reduced for very small screens */
+            }
+
+            .page-subtitle {
+                font-size: 9px; /* Further reduced for very small screens */
+            }
+
+            .toast-message {
+                max-width: 90%; /* Original alignment */
+                font-size: 9px; /* Further reduced for very small screens */
+            }
+
+            .action-btn {
+                font-size: 8px; /* Further reduced for very small screens */
+            }
+
+            .notifications-table th,
+            .notifications-table td {
+                font-size: 8px; /* Reduced from 9.6px for better mobile fit */
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function () {
+            // Initialize Bootstrap tooltips
+            $('[data-bs-toggle="tooltip"]').tooltip();
+
+            // Show loader when navigating
+            $('a').each(function () {
+                if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#')) {
+                    $(this).on('click', function () {
+                        $('.loader-wrapper').css('display', 'flex');
+                    });
+                }
+            });
+
+            // Hide loader when page loads
+            $(window).on('load', function () {
+                setTimeout(function () {
+                    $('.loader-wrapper').css('display', 'none');
+                }, 500);
+
+                // Log CSRF token status on page load
+                var tokenInput = $('input[name="__RequestVerificationToken"]');
+                var token = tokenInput.val();
+                console.log('CSRF Token Status:', {
+                    tokenExists: tokenInput.length > 0,
+                    tokenValue: token || 'Missing',
+                    selectorUsed: 'input[name="__RequestVerificationToken"]'
+                });
+                $('#debug-token').text(token || 'Missing');
+                $('#debug-token-exists').text(tokenInput.length > 0 ? 'Yes' : 'No');
+                if (!token) {
+                    $('.debug-panel').css('display', 'block');
+                    showToast('Warning: CSRF token is missing on page load. Please refresh the page.');
+                }
+
+                // Log initial counts on page load
+                var totalCount = parseInt($('.total-count').text()) || 0;
+                var unreadCount = parseInt($('.unread-count').text()) || 0;
+                console.log('Initial Counts:', {
+                    totalCount: totalCount,
+                    unreadCount: unreadCount
+                });
+            });
+
+            // Show toast notification
+            function showToast(message) {
+                $('.toast-text').text(message);
+                $('.toast-container').css('display', 'block');
+                setTimeout(function () {
+                    $('.toast-container').css('display', 'none');
+                }, 6000);
+            }
+
+            // Show debug information
+            function showDebug(url, status, response, error) {
+                console.log('AJAX Error:', {
+                    url: url,
+                    status: status,
+                    response: response,
+                    error: error
+                });
+                $('#debug-url').text(url);
+                $('#debug-status').text(status);
+                $('#debug-response').text(JSON.stringify(response, null, 2));
+                $('#debug-error').text(error || 'None');
+                $('.debug-panel').css('display', 'block');
+            }
+
+            // Mark as Read functionality
+            $('.mark-read-btn').on('click', function () {
+                var button = $(this);
+                var notificationId = button.data('id');
+                var row = button.closest('.table-row');
+                var url = '@Url.Action("MarkNotificationAsRead", "Branch")';
+                var tokenInput = $('input[name="__RequestVerificationToken"]');
+                var token = tokenInput.val();
+
+                console.log('Mark as Read clicked:', {
+                    notificationId: notificationId,
+                    url: url,
+                    tokenExists: tokenInput.length > 0,
+                    tokenValue: token || 'Missing'
+                });
+
+                if (!token) {
+                    showToast('Error: CSRF token is missing. Please refresh the page.');
+                    showDebug(url, 'N/A', {}, 'CSRF token not found in DOM');
+                    return;
+                }
+
+                $('.loader-wrapper').css('display', 'flex');
+
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: { notificationId: notificationId },
+                    headers: {
+                        'RequestVerificationToken': token
+                    },
+                    success: function (response) {
+                        $('.loader-wrapper').css('display', 'none');
+                        console.log('AJAX Success:', response);
+                        if (response.success) {
+                            row.find('.status-badge')
+                                .removeClass('status-unread')
+                                .addClass('status-read')
+                                .html('<i class="fas fa-check-circle"></i> Read');
+                            row.find('.notification-message i')
+                                .removeClass('fa-bell text-warning')
+                                .addClass('fa-bell text-muted');
+                            button.remove();
+                            var countElement = $('.unread-count');
+                            var count = parseInt(countElement.text()) || 0;
+                            console.log('Updating Unread Count:', {
+                                current: count,
+                                new: count > 0 ? count - 1 : 0
+                            });
+                            if (count > 0) {
+                                countElement.text((count - 1) + ' Unread');
+                                if (count - 1 === 0) {
+                                    countElement.text('0 Unread');
+                                }
+                            }
+                            var badge = $('.notification-count');
+                            if (badge.length) {
+                                var badgeCount = parseInt(badge.text()) || 0;
+                                console.log('Updating Badge Count:', {
+                                    current: badgeCount,
+                                    new: badgeCount > 0 ? badgeCount - 1 : 0
+                                });
+                                if (badgeCount > 0) {
+                                    badge.text(badgeCount - 1);
+                                    if (badgeCount - 1 === 0) badge.remove();
+                                }
+                            }
+                        } else {
+                            showToast(response.message || 'Failed to mark notification as read.');
+                            showDebug(url, 'N/A', response, 'Server returned non-success response');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        $('.loader-wrapper').css('display', 'none');
+                        var response = xhr.responseJSON || {};
+                        var message = response.message || 'Error marking notification as read. Please try again.';
+                        showToast(message);
+                        showDebug(url, xhr.status, response, error);
+                    }
+                });
+            });
+        });
+    </script>
+}
